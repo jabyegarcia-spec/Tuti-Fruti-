@@ -77,6 +77,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 #toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 700; max-width: 90vw; text-align: center; }
 #toast.bad { background: var(--bad); color: #fff; }
 
+
+.logo { font-family: var(--font-display); font-weight: 900; line-height: 1; margin: 0; display: flex; flex-wrap: wrap; font-size: 2rem; letter-spacing: -.02em; }
+.logo span { display: inline-block; color: var(--c); -webkit-text-stroke: .075em var(--ink); paint-order: stroke fill; text-shadow: .05em .07em 0 var(--ink); transform: rotate(var(--r)); }
+.logo .sp { width: .28em; display: block; }
+.logo.xl { font-size: 3.3rem; }
+header.top.home { flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px 0 2px; text-align: center; } header.top.home .logo { justify-content: center; }
+.tvlogo { font-size: 3.6vw; flex-wrap: nowrap; white-space: nowrap; } #s-tv .logo span { -webkit-text-stroke-color: #2b0a12; text-shadow: .05em .07em 0 #2b0a12; }
+@media (prefers-reduced-motion: no-preference) { .logo.xl span { animation: bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .09s); } @keyframes bob { 0%, 100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(calc(var(--r) * -1)) translateY(-.09em); } } }
 /* config del anfitrión */
 .cfgrow { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .cfgrow > .lbl { font-weight: 700; font-size: .9rem; color: var(--muted); }
@@ -176,7 +184,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 <div id="toast" hidden></div>
 
 <section id="s-home" class="wrap">
-  <header class="top"><h1>Tutti <span>Frutti</span></h1><span class="tag">en red</span></header>
+  <header class="top home"><h1 class="logo xl" data-logo></h1><span class="tag">en red</span></header>
   <div class="card">
     <h2>¿Cómo quieres entrar?</h2>
     <div class="roles">
@@ -188,7 +196,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 </section>
 
 <section id="s-host" class="wrap" hidden>
-  <header class="top"><h1>Tutti <span>Frutti</span></h1><button class="chip ghost" id="hHome" type="button">Inicio</button></header>
+  <header class="top"><h1 class="logo" data-logo></h1><button class="chip ghost" id="hHome" type="button">Inicio</button></header>
   <div class="card" id="hConn">
     <h2>Conectar con la sala</h2>
     <p class="note">Escribe el código que sale en la pantalla de TV.</p>
@@ -206,6 +214,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
       <button class="btn huge" id="hMain" type="button">Empezar partida</button>
       <button class="chip warn" id="hNewGame" type="button" hidden>Parar y empezar partida nueva</button>
     </div>
+    <div class="card" id="hRev" hidden><h2>Revisar palabras de la ronda</h2><p class="note">Pulsa el botón para dar por buena o mala una palabra. Los puntos se recalculan al momento.</p><div class="plist" id="hRevList"></div></div>
     <div class="card" id="hCfg">
       <h2>Ajustes de la partida</h2>
       <div class="cfgrow"><span class="lbl">Rondas</span><div class="row"><button class="chip" data-k="tot" data-v="5" type="button">5</button><button class="chip" data-k="tot" data-v="7" type="button">7</button><button class="chip" data-k="tot" data-v="10" type="button">10</button></div></div>
@@ -236,7 +245,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 </section>
 
 <section id="s-play" class="wrap" hidden>
-  <header class="top"><h1>Tutti <span>Frutti</span></h1><button class="chip ghost" id="pHome" type="button">Salir</button></header>
+  <header class="top"><h1 class="logo" data-logo></h1><button class="chip ghost" id="pHome" type="button">Salir</button></header>
   <div class="card" id="pJoin">
     <h2>Entrar en una sala</h2>
     <input class="inp" id="pName" type="text" maxlength="14" autocomplete="off" placeholder="Tu nombre" aria-label="Tu nombre">
@@ -261,7 +270,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 </section>
 
 <section id="s-tv" hidden>
-  <div class="tvh"><div class="tvt">Tutti <i>Frutti</i></div><span class="tvpill" id="tvPhase">En espera</span><div class="sp"></div><div class="tvroom">Sala <b id="tvCode">····</b></div><button class="tvbtn" id="tvOpt" type="button">Opciones de sala</button><button class="tvbtn" id="tvSnd" type="button" aria-pressed="false">Activar sonido</button></div>
+  <div class="tvh"><div class="logo tvlogo" data-logo></div><span class="tvpill" id="tvPhase">En espera</span><div class="sp"></div><div class="tvroom">Sala <b id="tvCode">····</b></div><button class="tvbtn" id="tvOpt" type="button">Opciones de sala</button><button class="tvbtn" id="tvSnd" type="button" aria-pressed="false">Activar sonido</button></div>
   <div class="tvbody tvlobby" id="tvLobby">
     <div class="tvbox"><h3>Únete desde el móvil</h3><div class="tvsm" id="tvUrl"></div><div class="tvcode" id="tvCode2">····</div><div class="tvsm">Abre la web, pulsa <b>Jugador</b> y escribe este código. O escanea el QR.</div><div class="tvqr" id="tvQr" style="margin-top:1.2vw"></div></div>
     <div class="tvcol"><div class="tvbox" style="flex:1"><h3>Jugadores · <span id="tvPCount">0</span></h3><div class="tvchips" id="tvPlayers"></div><div class="tvsm" id="tvLobbyMsg" style="margin-top:1vw"></div></div><div class="tvbox" id="tvNightL" hidden><h3>Marcador</h3><div id="tvNightLB"></div></div></div>
@@ -2665,6 +2674,31 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
   function sfxEnd() { if (!soundOn) return; tone(330, 0, .5, 'sawtooth', .14); tone(247, .05, .6, 'sawtooth', .12); }
   function sfxRev() { if (soundOn) { tone(660, 0, .1, 'triangle', .2); tone(990, .08, .15, 'triangle', .18); } }
   function sfxWin() { if (!soundOn) return; [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, i * .16, .28, 'triangle', .26); tone(f / 2, i * .16, .28, 'sine', .12); }); }
+
+  /* Música original (WebAudio), la misma que en Cifras y Letras */
+  var MU = { iv: null, next: 0, step: 0, fast: false };
+  var CHORDS = [[110, [220, 261.63, 329.63, 440]], [87.31, [174.61, 220, 261.63, 349.23]], [130.81, [261.63, 329.63, 392, 523.25]], [98, [196, 246.94, 293.66, 392]]];
+  var ARP = [0, 1, 2, 3, 2, 1, 2, 1];
+  function muNote(f, at, d, type, v) {
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(v, at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, at + d);
+    o.connect(g); g.connect(actx.destination); o.start(at); o.stop(at + d + 0.03);
+  }
+  function muStep(at, s) {
+    var ch = CHORDS[Math.floor(s / 8) % 4], pos = s % 8;
+    if (pos === 0 || pos === 4) muNote(ch[0], at, 0.42, 'triangle', 0.13);
+    muNote(ch[1][ARP[pos]], at, 0.24, 'triangle', 0.06);
+    if (pos % 2 === 0 || MU.fast) muNote(2600, at, 0.03, 'square', 0.02);
+  }
+  function muSched() {
+    if (!actx || !soundOn) return; var guard = 0;
+    while (MU.next < actx.currentTime + 0.25 && guard++ < 8) { muStep(MU.next, MU.step++); MU.next += 60 / (MU.fast ? 132 : 104) / 2; }
+    if (MU.next < actx.currentTime - 1) MU.next = actx.currentTime + 0.05;
+  }
+  function muStart() { if (MU.iv || !actx || !soundOn) return; MU.next = actx.currentTime + 0.1; MU.step = 0; MU.iv = setInterval(muSched, 60); }
+  function muStop() { if (MU.iv) { clearInterval(MU.iv); MU.iv = null; } }
+  function muSet(on, fast) { MU.fast = !!fast; if (on) muStart(); else muStop(); }
   function stopVoice() { try { if (curAudio) { curAudio.pause(); curAudio = null; } } catch (e) {} try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
   function playClip(voice, key) {
     var pack = VOICES[voice], b64 = pack && pack[key]; if (!b64) return false;
@@ -2870,7 +2904,7 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
       pids.forEach(function (pid) {
         var a = ansOf(pid), t = a && a.a ? String(a.a[cat] || '').trim() : '';
         if (!t) rows[cat][pid] = { w: '', s: 'e', p: 0 };
-        else if (nrm(t).charAt(0) !== L) rows[cat][pid] = { w: t, s: 'x', p: 0 };
+        else if (nrm(t).charAt(0) !== L) rows[cat][pid] = { w: t, s: 'x', p: 0, r: 'ini' };
         else { words[pid] = t; var k = sk(t); cnt[k] = (cnt[k] || 0) + 1; }
       });
       Object.keys(words).forEach(function (pid) {
@@ -2893,13 +2927,13 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
     Object.keys(d).forEach(function (id) {
       var it = d[id], y = 0, n = 0;
       Object.keys(H.votes).forEach(function (v) { if (v === it.p) return; var x = H.votes[v] && H.votes[v][id]; if (x === 1) y++; else if (x === 0) n++; });
-      rows[it.c][it.p].s = n > y ? 'x' : 'ok'; rows[it.c][it.p].v = [y, n];
+      rows[it.c][it.p].s = n > y ? 'x' : 'ok'; rows[it.c][it.p].v = [y, n]; if (n > y) rows[it.c][it.p].r = 'vot';
     });
     g.cats.forEach(function (cat) {
       var cnt = {}; pids.forEach(function (pid) { var r = rows[cat][pid]; if (r && r.s === 'ok') cnt[r.k] = (cnt[r.k] || 0) + 1; });
       pids.forEach(function (pid) {
         var r = rows[cat][pid] || (rows[cat][pid] = { w: '', s: 'e', p: 0 });
-        if (r.s === 'ok') { r.d = cnt[r.k] > 1 ? 1 : 0; r.p = (r.d ? PT_D : PT_U) * (cat === g.dbl ? 2 : 1); }
+        if (r.s === 'ok') { r.d = cnt[r.k] > 1 ? 1 : 0; r.p = (r.d ? PT_D : PT_U) * (cat === g.dbl ? 2 : 1); } else r.p = 0;
         delete r.k; tot[pid] = (tot[pid] || 0) + r.p;
       });
     });
@@ -2911,6 +2945,37 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
     H.rows = null; H.doubt = null;
     NET.set(rp(H.code, 'res/' + key), clean(r)).then(pubG, function (e) { toast(niceErr(e), 'bad'); }); hostRender();
   }
+
+
+  function recalcRes(r) {
+    var cats = toArr(r.cats), pids = Object.keys(r.nm || {}), tot = {}, bonus = 0;
+    pids.forEach(function (p) { tot[p] = 0; });
+    cats.forEach(function (c) {
+      var rows = (r.rows && r.rows[c]) || {}, cnt = {};
+      pids.forEach(function (p) { var x = rows[p]; if (x && x.s === 'ok') { var k = sk(x.w); cnt[k] = (cnt[k] || 0) + 1; } });
+      pids.forEach(function (p) { var x = rows[p]; if (!x) return; if (x.s === 'ok') { x.d = cnt[sk(x.w)] > 1 ? 1 : 0; x.p = (x.d ? PT_D : PT_U) * (c === r.dbl ? 2 : 1); } else { x.p = 0; delete x.d; } tot[p] += x.p; });
+    });
+    if (r.stop && tot[r.stop] != null && cats.every(function (c) { var x = r.rows[c] && r.rows[c][r.stop]; return x && x.s === 'ok'; })) { bonus = PT_STOP; tot[r.stop] += bonus; }
+    r.tot = tot; r.bonus = bonus; return r;
+  }
+  function reviewList() {
+    var g = H.g, r = g && g.st === 'review' ? H.res['g' + g.gm + '-r' + g.rn] : null; $('hRev').hidden = !r; if (!r) return;
+    var h = '', pids = Object.keys(r.nm || {});
+    toArr(r.cats).forEach(function (c) {
+      pids.forEach(function (p) {
+        var x = r.rows && r.rows[c] && r.rows[c][p]; if (!x || !x.w) return;
+        var good = x.s === 'ok', why = good ? (x.o ? 'dada por buena' : (x.d ? 'repetida' : 'válida')) : (x.o ? 'dada por mala' : x.r === 'ini' ? 'no empieza por la letra' : x.r === 'vot' ? 'perdió la votación' : 'mala');
+        h += '<div class="prow"><b>' + esc(r.nm[p]) + '</b><span class="grow">' + esc(catName(g, c)) + ': <b style="color:var(--ink)">' + esc(x.w) + '</b> · ' + why + '</span><button class="chip' + (good ? ' warn' : '') + '" data-ov="' + esc(c + '|' + p) + '" type="button">' + (good ? 'Marcar mala' : 'Marcar buena') + '</button></div>';
+      });
+    });
+    setHtml('hRevList', h || '<p class="none">Nadie escribió palabras.</p>');
+  }
+  $('hRevList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-ov]') : null; if (!b || !H.g || !H.owner) return;
+    var kp = b.getAttribute('data-ov').split('|'), key = 'g' + H.g.gm + '-r' + H.g.rn, r = H.res[key]; if (!r) return;
+    r = clean(r); var x = r.rows[kp[0]][kp[1]]; x.s = x.s === 'ok' ? 'x' : 'ok'; x.o = 1; recalcRes(r);
+    H.res[key] = r; reviewList(); NET.set(rp(H.code, 'res/' + key), r).catch(function (er) { toast(niceErr(er), 'bad'); });
+  });
 
   /* --- panel --- */
   function hostMainState() {
@@ -2949,6 +3014,7 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
     $('vNote').textContent = g.vo === 'nav' ? (tvv.length ? 'Voces en español de la TV. Elige una y pulsa Probar.' : 'La TV no ha enviado sus voces. Si no suena, usa Papá Noel, Dora o Alex.') : 'Voz grabada. Suena igual en cualquier TV.';
     $('hPlayers').innerHTML = pl.length ? pl.map(function (id) { var a = ansOf(id), p = H.players[id]; return '<div class="prow"><b>' + esc(p.name) + '</b><span class="grow">' + (g.st === 'play' && a ? (a.n || 0) + ' de ' + g.cats.length + ' rellenas' : '') + '</span><button class="chip warn" data-kick="' + esc(id) + '" type="button">Quitar</button></div>'; }).join('') : '<p class="none">Todavía no ha entrado nadie.</p>';
     $('hScore').innerHTML = rankHtml(rank(H.res, H.players, g.gm), false, 10);
+    reviewList();
     $('hRoomNote').textContent = 'Sala ' + H.code + '. Crear una nueva deja esta tal cual y te lleva a otra vacía.';
   }
   $('hMain').addEventListener('click', function () { if (!H.g || !H.owner) return; var m = hostMainState(); if (m.f) m.f(); });
@@ -3098,7 +3164,7 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
       $('pResT').textContent = 'Ronda ' + r.rn + ' · letra ' + r.L + ' · +' + mine + ' puntos';
       var rows = toArr(r.cats).map(function (c) {
         var x = r.rows && r.rows[c] && r.rows[c][ON.pid] || { w: '', s: 'e', p: 0 }, cls = x.s === 'ok' ? (x.d ? 'd' : 'ok') : x.s === 'x' ? 'x' : 'e';
-        return '<div class="rrow ' + cls + '"><span class="c">' + esc(catName(g, c)) + (c === r.dbl ? ' ×2' : '') + '</span><span class="w">' + (x.w ? esc(x.w) : 'sin palabra') + (x.d ? ' <small class="sub">(repetida)</small>' : '') + '</span><span class="p">' + (x.p ? '+' + x.p : (x.s === 'x' ? '✕' : '0')) + '</span></div>';
+        return '<div class="rrow ' + cls + '"><span class="c">' + esc(catName(g, c)) + (c === r.dbl ? ' ×2' : '') + '</span><span class="w">' + (x.w ? esc(x.w) : 'sin palabra') + (x.d ? ' <small class="sub">(repetida)</small>' : '') + (x.s === 'x' && x.w ? ' <small class="sub">(' + (x.o ? 'el anfitrión la da por mala' : x.r === 'ini' ? 'no empieza por la letra' : 'perdió la votación') + ')</small>' : '') + (x.s === 'ok' && x.o ? ' <small class="sub">(dada por buena)</small>' : '') + '</span><span class="p">' + (x.p ? '+' + x.p : (x.s === 'x' ? '✕' : '0')) + '</span></div>';
       }).join('');
       if (r.bonus && r.stop === ON.pid) rows += '<div class="rrow ok"><span class="c">¡BASTA!</span><span class="w">Cortaste la ronda con todo bien</span><span class="p">+' + r.bonus + '</span></div>';
       setHtml('pResList', rows); return;
@@ -3116,7 +3182,7 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
   /* =====================================================================
      PANTALLA DE TV
      ===================================================================== */
-  var TV = { code: null, g: null, players: {}, ans: {}, res: {}, rd: {}, votes: {}, offs: [], iv: null, rk: '', said: '', lastSec: -1, tst: -1, stopSeen: '', endSnd: '', overSnd: '', vsig: '', revN: 0, revKey: '', lastShow: '', metaSeen: false, rollL: '' };
+  var TV = { revSig: '', noAnim: false, code: null, g: null, players: {}, ans: {}, res: {}, rd: {}, votes: {}, offs: [], iv: null, rk: '', said: '', lastSec: -1, tst: -1, stopSeen: '', endSnd: '', overSnd: '', vsig: '', revN: 0, revKey: '', lastShow: '', metaSeen: false, rollL: '' };
   function tvDetach() { TV.offs.forEach(function (f) { try { f(); } catch (e) {} }); TV.offs = []; if (TV.iv) { clearInterval(TV.iv); TV.iv = null; } }
   function tvAttach(code) {
     tvDetach(); TV.metaSeen = false; TV.code = code; TV.g = null; TV.rk = ''; TV.tst = -1; TV.revKey = ''; TV.overSnd = ''; lsSet('tf-tvroom', code);
@@ -3157,7 +3223,7 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
   }
   function tvSndRender() { var b = $('tvSnd'); b.textContent = soundOn ? 'Sonido: sí' : 'Activar sonido'; b.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); }
   $('tvSnd').addEventListener('click', function () {
-    soundOn = !soundOn; if (soundOn) { unlock(); sfxBeep(true); var g = TV.g; setTimeout(function () { sayLetter('M', g ? g.vo : 'santa', g ? g.vn : ''); }, 350); } else stopVoice(); tvSndRender();
+    soundOn = !soundOn; if (!soundOn) muStop(); if (soundOn) { unlock(); sfxBeep(true); var g = TV.g; setTimeout(function () { sayLetter('M', g ? g.vo : 'santa', g ? g.vn : ''); }, 350); } else stopVoice(); tvSndRender();
   });
   $('rTv').addEventListener('click', function () { location.hash = '#tv'; tvStart(); });
   function confetti() {
@@ -3179,12 +3245,13 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
     if (g && TV.tst >= 0 && g.tst !== TV.tst) sayLetter('M', g.vo, g.vn);
     TV.tst = g ? (g.tst || 0) : -1;
     if (!g || g.st === 'lobby') {
-      tvShow('tvLobby'); setTxt('tvPhase', 'En espera'); $('tvPhase').className = 'tvpill';
+      muSet(false); tvShow('tvLobby'); setTxt('tvPhase', 'En espera'); $('tvPhase').className = 'tvpill';
       setTxt('tvPCount', String(np)); setHtml('tvPlayers', tvChips(null, false) || '<span class="tvsm">Todavía no ha entrado nadie.</span>');
       if (g) $('tvLobbyMsg').textContent = np ? 'Cuando estén todos, el anfitrión empieza la partida.' : '';
       TV.rk = ''; TV.overSnd = ''; return;
     }
     var key = 'g' + g.gm + '-r' + g.rn, tot = ' ' + g.rn + '/' + g.tot;
+    muSet(g.st === 'play' && now >= g.t0 && now < g.endAt, g.endAt - now <= 15000);
     if (g.st === 'play' || g.st === 'collect') {
       tvShow('tvPlay'); setTxt('tvPhase', g.st === 'play' ? 'Ronda' + tot : 'Recogiendo'); $('tvPhase').className = 'tvpill go';
       var rk = g.gm + '-' + g.rn; if (TV.rk !== rk) { TV.rk = rk; TV.said = ''; TV.lastSec = -1; TV.endSnd = ''; TV.stopSeen = ''; TV.revKey = ''; }
@@ -3219,16 +3286,17 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
       var r = TV.res[key];
       if (!r) { setTxt('tvRevT', 'Calculando…'); return; }
       var cats = toArr(r.cats), shown = Math.min(cats.length, Math.floor((now - g.rvAt) / REV_ROW) + 1);
-      if (TV.revKey !== key) { TV.revKey = key; TV.revN = 0; $('tvRevRows').innerHTML = ''; }
+      var sig = JSON.stringify(r.rows), redo = TV.revKey === key && TV.revSig !== sig;
+      if (TV.revKey !== key || redo) { TV.revKey = key; TV.revSig = sig; TV.noAnim = redo; TV.revN = 0; $('tvRevRows').innerHTML = ''; }
       for (var i = TV.revN; i < shown; i++) {
         var c = cats[i], pids2 = Object.keys(r.nm || {}), ws = pids2.map(function (pid) {
           var x = r.rows && r.rows[c] && r.rows[c][pid]; if (!x || !x.w) return '';
           return '<span class="w' + (x.d ? ' d' : '') + (x.s === 'x' ? ' x' : '') + '"><small>' + esc(r.nm[pid]) + '</small> ' + esc(x.w) + (x.p ? ' <b>+' + x.p + '</b>' : '') + '</span>';
         }).join('') || '<span class="tvsm">Nadie escribió nada</span>';
-        $('tvRevRows').insertAdjacentHTML('beforeend', '<div class="revrow"><div class="cn">' + esc(catName(g, c)) + (c === r.dbl ? ' ×2' : '') + '</div><div class="ws">' + ws + '</div></div>');
-        sfxRev();
+        $('tvRevRows').insertAdjacentHTML('beforeend', '<div class="revrow"' + (TV.noAnim ? ' style="animation:none"' : '') + '><div class="cn">' + esc(catName(g, c)) + (c === r.dbl ? ' ×2' : '') + '</div><div class="ws">' + ws + '</div></div>');
+        if (!TV.noAnim) sfxRev();
       }
-      TV.revN = shown; var all = shown >= cats.length;
+      TV.revN = shown; TV.noAnim = false; var all = shown >= cats.length;
       setTxt('tvRevT', 'Ronda ' + r.rn + ' · letra ' + r.L + (all && r.bonus ? ' · ¡BASTA de ' + (r.nm[r.stop] || '') + '! +' + r.bonus : ''));
       setHtml('tvNightR', rankHtml(rank(TV.res, TV.players, g.gm, all ? null : key), true, 8)); return;
     }
@@ -3248,7 +3316,12 @@ var WL = {"animal": "abeja,abeja reina,abejorro,abubilla,acedia,aguila,aguilucho
     if (r && nm) { go('play'); $('pCode').value = r; playJoin(nm, r, true); }
   }
   window.addEventListener('hashchange', function () { if (/^#tv/i.test(location.hash)) tvStart(); });
-  window.__tf = { pubG: pubG, H: H, ON: ON, TV: TV, NET: NET, boot: boot, rank: rank, nrm: nrm, sk: sk, inList: inList, eligible: eligible, WL: WL, startsWith: startsWith };
+  window.__tf = { MU: MU, pubG: pubG, H: H, ON: ON, TV: TV, NET: NET, boot: boot, rank: rank, nrm: nrm, sk: sk, inList: inList, eligible: eligible, WL: WL, startsWith: startsWith };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-logo]'), function (el) {
+    var cols = ['#E63A49', '#FBB32A', '#FAD02C', '#B5D932', '#F57891'], rot = [-4, 3, -2, 4, -3], t = 'Tutti Frutti', h = '', k = 0;
+    for (var i = 0; i < t.length; i++) { if (t.charAt(i) === ' ') { h += '<b class="sp"></b>'; continue; } h += '<span style="--c:' + cols[k % 5] + ';--r:' + rot[k % 5] + 'deg;--i:' + k + '">' + t.charAt(i) + '</span>'; k++; }
+    el.innerHTML = h; el.setAttribute('aria-label', 'Tutti Frutti');
+  });
   boot();
 })();
 </script>
