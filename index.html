@@ -178,7 +178,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
 .tvcat.tvtopic { grid-column: 1 / -1; font-size: 6vw; padding: 3vw 2.4vw; justify-content: center; text-align: center; line-height: 1.1; background: #b02a4a; }
 .tvletter.bulb { font-size: 12vw; }
 .revrow .cn small { display: block; color: #fff; font-size: 1.5vw; }
-.bwrap .iw { flex: 1; } .blist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.bgrid { display: grid; gap: 8px; } .bwrap .iw { flex: 1; } .blist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 #tvAnn { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vw; text-align: center; background: rgba(28,10,20,.92); }
 #tvAnn .b { font-size: 16vw; font-weight: 800; line-height: .95; color: #FAD02C; } #tvAnn .w { font-size: 5vw; font-weight: 800; }
 .conf { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 35; }
@@ -3212,32 +3212,25 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   $('pHome').addEventListener('click', function () { playLeave(); lsSet('tf-room', null); $('pGame').hidden = true; $('pJoin').hidden = false; $('pMsg').textContent = ''; go('home'); });
   $('rPlay').addEventListener('click', function () { go('play'); });
 
-  function bRender() {
-    var w = ON.words || []; setHtml('bList', w.map(function (t, i) { return '<button class="chip" data-bx="' + i + '" type="button">' + esc(t) + ' ✕</button>'; }).reverse().join('') || '<span class="note">Todavía no has escrito ninguna.</span>');
-    setTxt('bCnt', w.length + (w.length === 1 ? ' palabra' : ' palabras'));
-  }
-  function bSoon() { clearTimeout(ON.saveT); ON.saveT = setTimeout(function () { saveAns(false); }, 500); playRender(); }
+  function bInputs() { return Array.prototype.slice.call($('pForm').querySelectorAll('input[data-bw]')); }
   function bCan() { var g = ON.g; return g && g.ty === 'bi' && g.st === 'play' && !g.pz && gnow(g) >= g.t0 && gnow(g) < g.endAt; }
-  function bAddWord() {
-    var i = $('bIn'); if (!i || !bCan()) return; var t = i.value.trim().slice(0, 30); if (!t) return;
-    var k = sk(t); if (!k) { i.value = ''; return; } ON.words = ON.words || [];
-    if (ON.words.length >= BI_N) { toast('Máximo ' + BI_N + ' palabras. Pulsa BASTA o cambia alguna.', 'bad'); return; }
-    if (ON.words.some(function (x) { return sk(x) === k; })) { toast('Esa palabra ya la tienes.'); i.value = ''; i.focus(); return; }
-    ON.words.push(t); i.value = ''; i.focus(); bRender(); bSoon();
+  function bList() {   // palabras escritas, sin repetidas (se queda la primera)
+    var seen = {}, out = [];
+    bInputs().forEach(function (i, idx) { var t = i.value.trim().slice(0, 30), k = t ? sk(t) : ''; if (!k) return; if (seen[k]) return; seen[k] = 1; out.push({ i: idx, t: t, el: i }); });
+    return out;
   }
-  $('pForm').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'bIn') { e.preventDefault(); bAddWord(); } });
-  $('pForm').addEventListener('click', function (e) {
-    var x = e.target.closest ? e.target.closest('[data-bx],#bAdd') : null; if (!x) return;
-    if (x.id === 'bAdd') { bAddWord(); return; }
-    if (!bCan()) return; ON.words.splice(+x.getAttribute('data-bx'), 1); bRender(); bSoon();
+  $('pForm').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.getAttribute || e.target.getAttribute('data-bw') === null) return;
+    e.preventDefault(); var l = bInputs(), p = l.indexOf(e.target); if (p >= 0 && p < l.length - 1) l[p + 1].focus(); else e.target.blur();
   });
   function buildForm(g) {
     ON.rk = g.gm + '-' + g.rn; ON.flushed = ''; ON.stopped = 0;
     if (g.ty === 'bi') {
-      ON.words = []; var pb = ON.prev; if (pb && pb.gm === g.gm && pb.rn === g.rn && pb.a) ON.words = Object.keys(pb.a).sort(function (x, y) { return +x.slice(1) - +y.slice(1); }).map(function (k) { return String(pb.a[k]); }).slice(0, BI_N);
-      ON.prev = null;
-      $('pForm').innerHTML = '<div class="fld bwrap"><label for="bIn">' + esc(g.topic) + '</label><div class="field"><input id="bIn" type="text" maxlength="30" autocomplete="off" autocapitalize="none" enterkeyhint="send" placeholder="Escribe una palabra"><button class="btn" id="bAdd" type="button">Añadir</button></div><div class="note" id="bCnt" style="margin-top:6px"></div><div class="blist" id="bList"></div></div>';
-      bRender(); return;
+      var pb = ON.prev, h6 = '';
+      for (var q = 0; q < BI_N; q++) h6 += '<div class="iw"><input id="bw' + q + '" data-bw="' + q + '" type="text" maxlength="30" autocomplete="off" autocapitalize="none" enterkeyhint="' + (q < BI_N - 1 ? 'next' : 'done') + '" placeholder="Palabra ' + (q + 1) + '" aria-label="Palabra ' + (q + 1) + '"><span class="tk"></span></div>';
+      $('pForm').innerHTML = '<div class="fld bwrap"><label for="bw0">' + esc(g.topic) + '</label><div class="bgrid">' + h6 + '</div><div class="note" id="bCnt" style="margin-top:6px"></div></div>';
+      if (pb && pb.gm === g.gm && pb.rn === g.rn && pb.a) bInputs().forEach(function (inp, k) { inp.value = pb.a['w' + k] || ''; });
+      ON.prev = null; formTicks(); return;
     }
     var h = g.cats.map(function (id) { return '<div class="fld"><label for="f_' + id + '">' + esc(catName(g, id)) + (id === g.dbl ? ' <span class="x2">×2</span>' : '') + '</label><div class="iw"><input id="f_' + id + '" data-cat="' + id + '" type="text" maxlength="30" autocomplete="off" autocapitalize="words" enterkeyhint="next"><span class="tk"></span></div></div>'; }).join('');
     $('pForm').innerHTML = h;
@@ -3246,12 +3239,19 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   }
   function formVals() {
     var g = ON.g, a = {}, filled = 0, valid = 0;
-    if (g && g.ty === 'bi') { (ON.words || []).forEach(function (w, i) { a['w' + i] = w; }); var ws = ON.words || []; return { a: a, n: ws.length, v: ws.filter(function (w) { return nrm(w).length >= bMin(g); }).length }; }
+    if (g && g.ty === 'bi') { var bl = bList(); bl.forEach(function (o) { a['w' + o.i] = o.t; }); return { a: a, n: bl.length, v: bl.filter(function (o) { return nrm(o.t).length >= bMin(g); }).length }; }
     Array.prototype.forEach.call($('pForm').querySelectorAll('input'), function (i) { var v = i.value.trim(); if (v) { a[i.getAttribute('data-cat')] = v; filled++; if (startsWith(v, g.L)) valid++; } });
     return { a: a, n: filled, v: valid };
   }
   function formTicks() {
-    var g = ON.g; if (!g || !g.L || g.ty === 'bi') return;
+    var g = ON.g; if (!g) return;
+    if (g.ty === 'bi') {
+      var ok = {}; bList().forEach(function (o) { ok[o.i] = 1; });
+      bInputs().forEach(function (i, idx) { var v = i.value.trim(), tk = i.parentNode.querySelector('.tk');
+        if (!v) { i.className = ''; tk.textContent = ''; } else if (!ok[idx]) { i.className = 'badl'; tk.textContent = '✕'; tk.style.color = 'var(--bad)'; } else if (nrm(v).length >= bMin(g)) { i.className = 'okl'; tk.textContent = '✓'; tk.style.color = 'var(--ok)'; } else { i.className = ''; tk.textContent = ''; } });
+      setTxt('bCnt', bList().length + ' de ' + BI_N + ' palabras'); return;
+    }
+    if (!g.L) return;
     Array.prototype.forEach.call($('pForm').querySelectorAll('input'), function (i) {
       var v = i.value.trim(), tk = i.parentNode.querySelector('.tk');
       if (!v) { i.className = ''; tk.textContent = ''; } else if (startsWith(v, g.L)) { i.className = 'okl'; tk.textContent = '✓'; tk.style.color = 'var(--ok)'; } else { i.className = 'badl'; tk.textContent = '✕'; tk.style.color = 'var(--bad)'; }
