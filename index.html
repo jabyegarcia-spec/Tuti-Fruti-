@@ -84,6 +84,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .logo span { display: inline-block; color: var(--c); -webkit-text-stroke: .075em var(--ink); paint-order: stroke fill; text-shadow: .05em .07em 0 var(--ink); transform: rotate(var(--r)); }
 .logo .sp { width: .28em; display: block; }
 .logo.xl { font-size: 3.3rem; }
+.rolehdr { justify-content: flex-start; } .rolehdr > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; } .rl { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--ink); } .homebtn { align-self: flex-start; }
+.pts-big { font-family: var(--font-display); font-weight: 900; font-size: 2.2rem; line-height: 1; color: var(--accent, #ffb703); font-variant-numeric: tabular-nums; } .ptscard { padding: 8px 14px; }
 header.top.home { flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px 0 2px; text-align: center; } header.top.home .logo { justify-content: center; }
 .tvlogo { font-size: 3.6vw; flex-wrap: nowrap; white-space: nowrap; } #s-tv .logo span { -webkit-text-stroke-color: #2b0a12; text-shadow: .05em .07em 0 #2b0a12; }
 @media (prefers-reduced-motion: no-preference) { .logo.xl span { animation: bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .09s); } @keyframes bob { 0%, 100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(calc(var(--r) * -1)) translateY(-.09em); } } }
@@ -206,11 +208,11 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
       <button class="role" id="rPlay" type="button"><b>Jugador</b><span>Entra con el código de la sala y escribe una palabra por categoría.</span></button>
     </div>
   </div>
-  <div class="ver">Jaby Versión 31.12.26 00:20</div>
+  <div class="ver">Jaby Versión 31.12.26 01:38</div>
 </section>
 
 <section id="s-host" class="wrap" hidden>
-  <header class="top"><div class="brand"><img class="ico" data-ico alt=""><h1 class="logo" data-logo></h1></div><button class="chip ghost" id="hHome" type="button">Inicio</button></header>
+  <header class="top rolehdr"><div><div class="brand"><img class="ico" data-ico alt=""><h1 class="logo" data-logo></h1></div><h2 class="rl">Anfitrión</h2><button class="chip ghost homebtn" id="hHome" type="button">Inicio</button></div></header>
   <div class="card" id="hConn">
     <h2>Conectar con la sala</h2>
     <p class="note">Escribe el código que sale en la pantalla de TV.</p>
@@ -261,11 +263,11 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
     <div class="card"><h2>Marcador de la partida</h2><div id="hScore"></div></div>
     <div class="card"><h2>Opciones de sala</h2><p class="note" id="hRoomNote"></p><div class="row"><button class="chip" id="hNewRoom" type="button">Crear sala nueva</button><button class="chip" id="hSwitch" type="button">Cambiar de sala</button><button class="chip" id="hLeave2" type="button">Salir</button><button class="chip warn" id="hDelRoom" type="button">Borrar esta sala</button></div></div>
   </div>
-  <div class="ver">Jaby Versión 31.12.26 00:20</div>
+  <div class="ver">Jaby Versión 31.12.26 01:38</div>
 </section>
 
 <section id="s-play" class="wrap" hidden>
-  <header class="top"><div class="brand"><img class="ico" data-ico alt=""><h1 class="logo" data-logo></h1></div><button class="chip ghost" id="pHome" type="button">Salir</button></header>
+  <header class="top rolehdr"><div><div class="brand"><img class="ico" data-ico alt=""><h1 class="logo" data-logo></h1></div><h2 class="rl">Jugador</h2><button class="chip ghost homebtn" id="pHome" type="button">Inicio</button></div></header>
   <div class="card" id="pJoin">
     <h2>Entrar en una sala</h2>
     <input class="inp" id="pName" type="text" maxlength="14" autocomplete="off" placeholder="Tu nombre" aria-label="Tu nombre">
@@ -273,6 +275,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
     <p class="msg" id="pMsg" role="alert"></p>
   </div>
   <div id="pGame" class="wrap" style="margin:0;width:100%;min-width:0;padding:0;max-width:none" hidden>
+    <div class="card ptscard"><div class="row" style="align-items:center;gap:12px"><span class="tag">Puntos</span><span class="pts-big" id="pPts">0</span><span class="note" id="pPtsR" style="margin:0 0 0 auto">0 rondas</span></div></div>
     <div class="card"><div class="row" style="align-items:center;justify-content:space-between"><div><b style="font-family:var(--font-display);font-size:1.2rem" id="pWho">Jugador</b><div class="sub" id="pInfo"></div></div><span class="pill" id="pRound"></span></div></div>
     <div class="card stage" id="pMain">
       <div class="letter q" id="pLetter">?</div>
@@ -286,7 +289,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
     <div class="card" id="pRes" hidden><h2 id="pResT">Tus respuestas</h2><div id="pResList"></div><p class="note" id="pNext" style="font-weight:700"></p><div class="big" id="pCd" hidden style="font-size:5rem;text-align:center;color:var(--accent)"></div></div>
     <div class="card"><h2>Marcador</h2><div id="pScore"></div></div>
   </div>
-  <div class="ver">Jaby Versión 31.12.26 00:20</div>
+  <div class="ver">Jaby Versión 31.12.26 01:38</div>
 </section>
 
 <section id="s-tv" hidden>
@@ -316,7 +319,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
   <div id="tvCd" hidden><div class="k" id="tvCdK"></div><div class="n" id="tvCdN">0</div><div class="t" id="tvCdT"></div></div>
   <div id="tvAnn" hidden><div class="b">¡BASTA!</div><div class="w" id="tvAnnW"></div></div>
   <div class="conf" id="tvConf" hidden></div>
-  <div class="ver tvver">Jaby Versión 31.12.26 00:20</div>
+  <div class="ver tvver">Jaby Versión 31.12.26 01:38</div>
 </section>
 
 <script>//---------------------------------------------------------------------
@@ -2942,7 +2945,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       if (now >= g.endAt) { g.st = 'collect'; H.colAt = now; pubG(); hostRender(); }
     } else if (g.st === 'collect') {
       var ready = playersList().every(function (pid) { var a = ansOf(pid); return a && a.f === 1; });
-      if (ready || now > H.colAt + 4500) compute();
+      if (ready || now > H.colAt + 7000) compute();
     } else if (g.st === 'vote') {
       if (!H.rows) { compute(); return; }
     } else if (g.st === 'review') {
@@ -2974,6 +2977,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   }
   function allDecided() { var d = H.doubt || {}, ids = Object.keys(d); return ids.length > 0 && ids.every(function (id) { return H.hv[id] != null; }); }
   function finalize() {
+    if (!H.rows) return;
     if (H.g.ty === 'bi') return finalizeBi();
     var g = H.g, rows = H.rows || {}, d = H.doubt || {}, pids = playersList(), tot = {}, nm = {}, bonus = 0;
     Object.keys(d).forEach(function (id) {
@@ -3248,9 +3252,11 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     var pv = ON.prev; if (pv && pv.gm === g.gm && pv.rn === g.rn && pv.a) Array.prototype.forEach.call($('pForm').querySelectorAll('input'), function (i) { i.value = pv.a[i.getAttribute('data-cat')] || ''; });
     ON.prev = null; formTicks();
   }
+  function bNum(g) { return /^Números de (\d) cifras que suman (\d+)$/.exec((g && g.topic) || ''); }
+  function bValid(g, w) { return nrm(w).replace(/ /g, '').length >= bMin(g) && autoBi(g.topic, w); }
   function formVals() {
     var g = ON.g, a = {}, filled = 0, valid = 0;
-    if (g && g.ty === 'bi') { var bl = bList(); bl.forEach(function (o) { a['w' + o.i] = o.t; }); return { a: a, n: bl.length, v: bl.filter(function (o) { return nrm(o.t).length >= bMin(g); }).length }; }
+    if (g && g.ty === 'bi') { var bl = bList(); bl.forEach(function (o) { a['w' + o.i] = o.t; }); return { a: a, n: bl.length, v: bl.filter(function (o) { return bValid(g, o.t); }).length }; }
     Array.prototype.forEach.call($('pForm').querySelectorAll('input'), function (i) { var v = i.value.trim(); if (v) { a[i.getAttribute('data-cat')] = v; filled++; if (startsWith(v, g.L) && nrm(v).replace(/ /g, '').length >= 3) valid++; } });
     return { a: a, n: filled, v: valid };
   }
@@ -3259,7 +3265,8 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     if (g.ty === 'bi') {
       var ok = {}; bList().forEach(function (o) { ok[o.i] = 1; });
       bInputs().forEach(function (i, idx) { var v = i.value.trim(), tk = i.parentNode.querySelector('.tk');
-        if (!v) { i.className = ''; tk.textContent = ''; } else if (!ok[idx]) { i.className = 'badl'; tk.textContent = '✕'; tk.style.color = 'var(--bad)'; } else if (nrm(v).length >= bMin(g)) { i.className = 'okl'; tk.textContent = '✓'; tk.style.color = 'var(--ok)'; } else { i.className = ''; tk.textContent = ''; } });
+        var nm = bNum(g), tt = v.replace(/\s/g, '');
+        if (!v) { i.className = ''; tk.textContent = ''; } else if (!ok[idx] || (nm && !/^\d*$/.test(tt))) { i.className = 'badl'; tk.textContent = '✕'; tk.style.color = 'var(--bad)'; } else if (nm && /^\d*$/.test(tt) && tt.length < +nm[1]) { i.className = ''; tk.textContent = ''; } else if (nm && !autoBi(g.topic, v)) { i.className = 'badl'; tk.textContent = '✕'; tk.style.color = 'var(--bad)'; } else if (bValid(g, v)) { i.className = 'okl'; tk.textContent = '✓'; tk.style.color = 'var(--ok)'; } else { i.className = ''; tk.textContent = ''; } });
       setTxt('bCnt', bList().length + ' de ' + BI_N + ' palabras'); return;
     }
     if (!g.L) return;
@@ -3273,13 +3280,15 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     var o = { gm: g.gm, rn: g.rn, a: f.a, n: f.n, v: f.v, f: final ? 1 : 0, ts: NET.now() }; if (ON.stopped) o.s = ON.stopped;
     NET.set(rp(ON.code, 'ans/' + ON.pid), o).catch(quiet);
   }
-  $('pForm').addEventListener('input', function () { formTicks(); clearTimeout(ON.saveT); ON.saveT = setTimeout(function () { saveAns(false); }, 1200); playRender(); });
+  $('pForm').addEventListener('input', function () { formTicks(); clearTimeout(ON.saveT); ON.saveT = setTimeout(function () { saveAns(false); }, 400); playRender(); });
+  function flushNow() { if (ON.code && ON.g && ON.g.st === 'play') { clearTimeout(ON.saveT); saveAns(false); } }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) flushNow(); }); window.addEventListener('pagehide', flushNow);
   $('pForm').addEventListener('focusout', function () { clearTimeout(ON.saveT); saveAns(false); });
   $('pBasta').addEventListener('click', function () {
     var g = ON.g; if (!g || g.st !== 'play' || ON.stopped) return; var f = formVals(); if (f.v < (g.ty === 'bi' ? BI_N : g.cats.length)) return;
     ON.stopped = NET.now(); clearTimeout(ON.saveT); saveAns(false); playRender();
   });
-  function myRank(g) { var rk = rank(ON.res, ON.players, g.gm), pos = -1, pts = 0; rk.forEach(function (o, i) { if (o.p === ON.pid) { pos = i + 1; pts = o.pts; } }); return { rk: rk, pos: pos, pts: pts }; }
+  function myRank(g) { var rk = rank(ON.res, ON.players, g.gm), pos = -1, pts = 0, rds = 0; rk.forEach(function (o, i) { if (o.p === ON.pid) { pos = i + 1; pts = o.pts; rds = o.rounds; } }); return { rk: rk, pos: pos, pts: pts, rds: rds }; }
   function playRender() {
     var g = ON.g; if (!ON.code || $('pGame').hidden) return;
     var now = gnow(g), st = g ? g.st : 'lobby';
@@ -3287,7 +3296,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     $('pMain').hidden = st === 'review'; $('pRes').hidden = !(st === 'review');
     var L = $('pLetter'), ban = $('pBanner'), clock = $('pClock'), bar = $('pBar'), form = $('pForm'), bas = $('pBasta'), hint = $('pHint');
     var mr = g ? myRank(g) : { rk: [], pos: -1, pts: 0 };
-    $('pScore').innerHTML = rankHtml(mr.rk, false, 12);
+    $('pScore').innerHTML = rankHtml(mr.rk, false, 12); $('pPts').textContent = mr.pts; $('pPtsR').textContent = mr.rds + (mr.rds === 1 ? ' ronda' : ' rondas');
     if (!g || st === 'lobby') {
       L.textContent = '?'; L.className = 'letter q'; ban.className = 'banner'; ban.innerHTML = 'Esperando a que empiece<small>El anfitrión pulsará Empezar partida.</small>';
       clock.hidden = bar.hidden = form.hidden = bas.hidden = true; hint.textContent = ''; return;
@@ -3310,7 +3319,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       else { ban.className = 'banner go'; ban.innerHTML = 'Letra ' + esc(g.L) + '<small>Una palabra por categoría. La que tiene ×2 vale doble.</small>'; }
       var f = formVals(), canB = g.end === 'tb' && !pre && !over && !g.stopBy && !ON.stopped && !paused;
       bas.hidden = !canB; bas.disabled = f.v < (bi ? BI_N : g.cats.length);
-      hint.textContent = pre || over ? '' : bi ? (g.end === 'tb' ? (f.n < BI_N ? 'Llevas ' + f.n + ' de ' + BI_N + ' palabras. Con ' + BI_N + ' puedes cantar ¡BASTA!' : f.v < BI_N ? 'Cada palabra necesita ' + bMin(g) + ' letras o más para poder cantar ¡BASTA!' : '¡Seis palabras! Pulsa BASTA y la ronda termina para todos.') : 'Escribe hasta ' + BI_N + ' palabras.') : (g.end === 'tb' ? (f.v < g.cats.length ? 'Rellena todas las casillas con la letra ' + g.L + ' (3 letras o más) para poder cantar ¡BASTA!' : '¡Todo listo! Pulsa BASTA y la ronda termina para todos.') : '');
+      hint.textContent = pre || over ? '' : bi ? (g.end === 'tb' ? (f.n < BI_N ? 'Llevas ' + f.n + ' de ' + BI_N + ' palabras. Con ' + BI_N + ' puedes cantar ¡BASTA!' : f.v < BI_N ? (bNum(g) ? 'Cada número debe tener ' + bNum(g)[1] + ' cifras que sumen ' + bNum(g)[2] + ' para poder cantar ¡BASTA!' : 'Cada palabra necesita ' + bMin(g) + ' letras o más para poder cantar ¡BASTA!') : '¡Seis palabras! Pulsa BASTA y la ronda termina para todos.') : 'Escribe hasta ' + BI_N + ' palabras.') : (g.end === 'tb' ? (f.v < g.cats.length ? 'Rellena todas las casillas con la letra ' + g.L + ' (3 letras o más) para poder cantar ¡BASTA!' : '¡Todo listo! Pulsa BASTA y la ronda termina para todos.') : '');
       return;
     }
     if (st === 'vote') {
@@ -3321,7 +3330,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       var r = ON.res['g' + g.gm + '-r' + g.rn];
       if (!r) { $('pResT').textContent = 'Calculando…'; setHtml('pResList', ''); return; }
       var mine = r.tot && r.tot[ON.pid] != null ? r.tot[ON.pid] : 0;
-      var nin0 = g.nextAt > 0 ? Math.max(0, Math.ceil((g.nextAt - now) / 1000)) : -1, nlab = g.rn >= g.tot ? 'Marcador final' : 'Siguiente prueba: ' + tyName(tyFor(g, g.rn + 1));
+      var nin0 = g.nextAt > 0 ? Math.max(0, Math.ceil((g.nextAt - now) / 1000)) : -1, nlab = g.rn >= g.tot ? 'Marcador final' : '¡Preparados para la siguiente prueba de ' + (tyFor(g, g.rn + 1) === 'bi' ? 'lluvia de ideas' : 'Tutti Frutti') + '!';
       if (r.ty === 'bi') {
         $('pResT').textContent = 'Lluvia de ideas · ' + r.topic + ' · +' + mine + ' puntos';
         var mw = Object.keys(r.ws || {}).sort(function (x, y) { return +x.slice(1) - +y.slice(1); }).filter(function (id) { return toArr(r.ws[id].a).indexOf(ON.pid) >= 0; });
@@ -3349,7 +3358,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   /* =====================================================================
      PANTALLA DE TV
      ===================================================================== */
-  var TV = { revSig: '', noAnim: false, code: null, g: null, players: {}, ans: {}, res: {}, rd: {}, votes: {}, offs: [], iv: null, rk: '', said: '', lastSec: -1, tst: -1, stopSeen: '', endSnd: '', overSnd: '', vsig: '', revN: 0, revKey: '', lastShow: '', metaSeen: false, rollL: '' };
+  var TV = { revSig: '', noAnim: false, code: null, g: null, players: {}, ans: {}, res: {}, rd: {}, votes: {}, offs: [], iv: null, rk: '', said: '', lastSec: -1, cdSec: -1, cdSaid: '', tst: -1, stopSeen: '', endSnd: '', overSnd: '', vsig: '', revN: 0, revKey: '', lastShow: '', metaSeen: false, rollL: '' };
   function tvDetach() { TV.offs.forEach(function (f) { try { f(); } catch (e) {} }); TV.offs = []; if (TV.iv) { clearInterval(TV.iv); TV.iv = null; } }
   function tvAttach(code) {
     tvDetach(); TV.metaSeen = false; TV.code = code; TV.g = null; TV.rk = ''; TV.tst = -1; TV.revKey = ''; TV.overSnd = ''; lsSet('tf-tvroom', code);
@@ -3422,7 +3431,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     muSet(g.st === 'play' && !g.pz && now >= g.t0 && now < g.endAt, g.endAt - now <= 15000);
     if (g.st === 'play' || g.st === 'collect') {
       tvShow('tvPlay'); setTxt('tvPhase', g.st === 'play' ? (g.ty === 'bi' ? 'Ideas' : 'Ronda') + tot : 'Recogiendo'); $('tvPhase').className = 'tvpill go';
-      var rk = g.gm + '-' + g.rn; if (TV.rk !== rk) { TV.rk = rk; TV.said = ''; TV.lastSec = -1; TV.endSnd = ''; TV.stopSeen = ''; TV.revKey = ''; if (now < g.t0) { var first = g.rn === 1; sayKey(first ? 'prep1' : (g.ty === 'bi' ? 'prepbi' : 'preptf'), g.vo, g.vn, first ? '¡Preparados! Que empiece el juego.' : '¡Preparados para la siguiente ronda de ' + (g.ty === 'bi' ? 'lluvia de ideas' : 'Tutti Frutti') + '!'); } }
+      var rk = g.gm + '-' + g.rn; if (TV.rk !== rk) { TV.rk = rk; TV.said = ''; TV.lastSec = -1; TV.cdSec = -1; TV.endSnd = ''; TV.stopSeen = ''; TV.revKey = ''; if (now < g.t0 && TV.cdSaid !== g.gm + '-r' + (g.rn - 1) && TV.cdSaid !== 'g' + g.gm + '-r' + (g.rn - 1)) { var first = g.rn === 1; sayKey(first ? 'prep1' : (g.ty === 'bi' ? 'prepbi' : 'preptf'), g.vo, g.vn, first ? '¡Preparados! Que empiece el juego.' : '¡Preparados para la siguiente ronda de ' + (g.ty === 'bi' ? 'lluvia de ideas' : 'Tutti Frutti') + '!'); } }
       var bi = g.ty === 'bi', pre = now < g.t0, roll = !bi && now < g.t0 - 2000, remain = Math.max(0, Math.ceil((g.endAt - now) / 1000)), over = g.st === 'collect' || now >= g.endAt;
       var Lel = $('tvLetter');
       if (roll) { var rl = LET_E[Math.floor(Math.random() * LET_E.length)]; if (rl !== TV.rollL) { TV.rollL = rl; sfxTick(); } Lel.textContent = rl; Lel.className = 'tvletter roll'; }
@@ -3476,8 +3485,11 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       setTxt('tvRevT', bi2 ? 'Ronda ' + r.rn + ' · lluvia de ideas: ' + r.topic : 'Ronda ' + r.rn + ' · letra ' + r.L + (all && r.bonus ? ' · ¡BASTA de ' + (r.nm[r.stop] || '') + '! +' + r.bonus : ''));
       var nin = g.nextAt > 0 ? Math.max(0, Math.ceil((g.nextAt - now) / 1000)) : -1;
       setTxt('tvNext', !all ? '' : nin < 0 ? 'Esperando al presentador…' : (g.rn >= g.tot ? 'Marcador final en ' : 'Siguiente prueba en ') + nin + ' s');
-      if (all && nin >= 0 && nin <= 10 && !g.pz) { $('tvCd').hidden = false; setTxt('tvCdK', g.rn >= g.tot ? 'Marcador final en' : 'Siguiente prueba'); setTxt('tvCdT', g.rn >= g.tot ? '' : tyName(tyFor(g, g.rn + 1))); setTxt('tvCdN', String(nin)); }
-      if (all && nin > 0 && nin <= 3 && nin !== TV.lastSec) { TV.lastSec = nin; sfxBeep(nin === 1); }
+      if (all && nin >= 0 && nin <= 10 && !g.pz) { $('tvCd').hidden = false; setTxt('tvCdK', g.rn >= g.tot ? 'Marcador final en' : '¡Preparados para la siguiente prueba!'); setTxt('tvCdT', g.rn >= g.tot ? '' : tyName(tyFor(g, g.rn + 1))); setTxt('tvCdN', String(nin)); }
+      if (all && nin > 0 && nin <= 10 && !g.pz && nin !== TV.cdSec) {
+        TV.cdSec = nin; sfxBeep(nin === 1);
+        if (g.rn < g.tot && TV.cdSaid !== key) { TV.cdSaid = key; var nty = tyFor(g, g.rn + 1); sayKey(nty === 'bi' ? 'prepbi' : 'preptf', g.vo, g.vn, '¡Preparados para la siguiente prueba de ' + (nty === 'bi' ? 'lluvia de ideas' : 'Tutti Frutti') + '!'); }
+      }
       setHtml('tvNightR', rankHtml(rank(TV.res, TV.players, g.gm, all ? null : key), true, 8)); return;
     }
     // over
