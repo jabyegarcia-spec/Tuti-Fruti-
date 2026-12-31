@@ -67,6 +67,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .banner.vote { background: var(--berry); color: var(--berry-ink); }
 .banner.ok { background: var(--lime); color: var(--lime-ink); }
 .plist { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+#hRevList { display: grid; gap: 10px; }
+.vrow { display: grid; gap: 6px; padding: 10px 12px; background: var(--bg); border-radius: 12px; min-width: 0; }
+.vtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: var(--muted); font-size: .85rem; } .vtop b { font-family: var(--font-display); color: var(--ink); font-size: 1rem; }
+.vword { font-size: 1.3rem; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; line-height: 1.15; }
+.vbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .vbtns.one { grid-template-columns: 1fr; } .vbtns .chip { justify-content: center; text-align: center; padding: 11px 8px; font-size: 1rem; min-height: 44px; }
 .prow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; background: var(--bg); border-radius: 12px; }
 .prow b { font-family: var(--font-display); }
 .prow .grow { flex: 1; min-width: 0; color: var(--muted); font-size: .88rem; }
@@ -208,7 +213,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
       <button class="role" id="rPlay" type="button"><b>Jugador</b><span>Entra con el código de la sala y escribe una palabra por categoría.</span></button>
     </div>
   </div>
-  <div class="ver">Jaby Versión 31.12.26 01:38</div>
+  <div class="ver">Jaby Versión 31.12.26 22:51</div>
 </section>
 
 <section id="s-host" class="wrap" hidden>
@@ -263,7 +268,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
     <div class="card"><h2>Marcador de la partida</h2><div id="hScore"></div></div>
     <div class="card"><h2>Opciones de sala</h2><p class="note" id="hRoomNote"></p><div class="row"><button class="chip" id="hNewRoom" type="button">Crear sala nueva</button><button class="chip" id="hSwitch" type="button">Cambiar de sala</button><button class="chip" id="hLeave2" type="button">Salir</button><button class="chip warn" id="hDelRoom" type="button">Borrar esta sala</button></div></div>
   </div>
-  <div class="ver">Jaby Versión 31.12.26 01:38</div>
+  <div class="ver">Jaby Versión 31.12.26 22:51</div>
 </section>
 
 <section id="s-play" class="wrap" hidden>
@@ -289,7 +294,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
     <div class="card" id="pRes" hidden><h2 id="pResT">Tus respuestas</h2><div id="pResList"></div><p class="note" id="pNext" style="font-weight:700"></p><div class="big" id="pCd" hidden style="font-size:5rem;text-align:center;color:var(--accent)"></div></div>
     <div class="card"><h2>Marcador</h2><div id="pScore"></div></div>
   </div>
-  <div class="ver">Jaby Versión 31.12.26 01:38</div>
+  <div class="ver">Jaby Versión 31.12.26 22:51</div>
 </section>
 
 <section id="s-tv" hidden>
@@ -319,7 +324,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
   <div id="tvCd" hidden><div class="k" id="tvCdK"></div><div class="n" id="tvCdN">0</div><div class="t" id="tvCdT"></div></div>
   <div id="tvAnn" hidden><div class="b">¡BASTA!</div><div class="w" id="tvAnnW"></div></div>
   <div class="conf" id="tvConf" hidden></div>
-  <div class="ver tvver">Jaby Versión 31.12.26 01:38</div>
+  <div class="ver tvver">Jaby Versión 31.12.26 22:51</div>
 </section>
 
 <script>//---------------------------------------------------------------------
@@ -2627,7 +2632,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
 (function () {
   'use strict';
   function bMin(g) { return /cifras que suman \d+$/.test((g && g.topic) || '') ? 1 : 3; }
-  var BI_N = 6, PREP = 8000, VOTE_MS = 90000, REV_ROW = 3200, PT_U = 10, PT_D = 5, PT_STOP = 2;
+  var BI_N = 6, PREP = 8000, PREP_LONG = 10000, PREP_AUTO = 3000, VOTE_MS = 90000, REV_ROW = 3200, PT_U = 10, PT_D = 5, PT_STOP = 2;
   var LET_E = 'ABCDEFGHILMNOPRSTV'.split(''), LET_X = 'JKÑQUWXYZ'.split('');
   var LETNAME = { A:'a',B:'be',C:'ce',D:'de',E:'e',F:'efe',G:'ge',H:'hache',I:'i',J:'jota',K:'ka',L:'ele',M:'eme',N:'ene','Ñ':'eñe',O:'o',P:'pe',Q:'cu',R:'erre',S:'ese',T:'te',U:'u',V:'uve',W:'uve doble',X:'equis',Y:'i griega',Z:'zeta' };
   var VNAMES = { santa: 'Papá Noel', dora: 'Dora', alex: 'Alex', nav: 'Voz de la TV' };
@@ -2729,9 +2734,9 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   function muStop() { if (MU.iv) { clearInterval(MU.iv); MU.iv = null; } }
   function muSet(on, fast) { MU.fast = !!fast; if (on) muStart(); else muStop(); }
   function stopVoice() { try { if (curAudio) { curAudio.pause(); curAudio = null; } } catch (e) {} try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
-  function playClip(voice, key) {
+  function playClip(voice, key, text, vn) {
     var pack = VOICES[voice], b64 = pack && pack[key]; if (!b64) return false;
-    try { stopVoice(); var a = new Audio('data:audio/mpeg;base64,' + b64); curAudio = a; var p = a.play(); if (p && p.catch) p.catch(quiet); return true; } catch (e) { return false; }
+    try { stopVoice(); var a = new Audio('data:audio/mpeg;base64,' + b64); curAudio = a; var p = a.play(); if (p && p.catch) p.catch(function () { if (text) speakNav(text, vn); }); return true; } catch (e) { return false; }
   }
   function esVoices() { try { return (window.speechSynthesis.getVoices() || []).filter(function (v) { return /^es/i.test(v.lang); }); } catch (e) { return []; } }
   function speakNav(text, vname) {
@@ -2743,7 +2748,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       ss.speak(u); return true;
     } catch (e) { return false; }
   }
-  function sayKey(key, vo, vn, text) { if (!soundOn) return; if (vo === 'nav' || !VOICES[vo]) { if (!speakNav(text, vn)) playClip('santa', key); } else playClip(vo, key); }
+  function sayKey(key, vo, vn, text) { if (!soundOn) return; if (vo === 'nav' || !VOICES[vo]) { if (!speakNav(text, vn)) playClip('santa', key); } else playClip(vo, key, text, vn); }
   function sayLetter(L, vo, vn) { sayKey(L, vo, vn, 'La letra ' + (LETNAME[L] || L)); }
 
   /* ---------- Red (Firebase Realtime Database) ---------- */
@@ -2830,7 +2835,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   function hostDetach() {
     H.offs.forEach(function (f) { try { f(); } catch (e) {} }); H.offs = []; if (H.iv) { clearInterval(H.iv); H.iv = null; }
     try { if (H.wl) H.wl.release(); } catch (e) {} H.wl = null;
-    H.code = null; H.g = null; H.owner = false; H.players = {}; H.ans = {}; H.hv = {}; H.rd = {}; H.res = {}; H.rows = null; H.doubt = null;
+    H.code = null; H.g = null; H.owner = false; H.players = {}; H.ans = {}; H.plOk = false; H.ansOk = false; H.hv = {}; H.rd = {}; H.res = {}; H.rows = null; H.doubt = null;
   }
   function hostAttach(code) {
     var uid = NET.uid();
@@ -2844,8 +2849,8 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       H.g = normG(g) || defG();
       if (!g) return pubG();
     }).then(function () {
-      H.offs.push(NET.on(rp(code, 'players'), function (p) { H.players = p || {}; hostRender(); }));
-      H.offs.push(NET.on(rp(code, 'ans'), function (a) { H.ans = a || {}; }));
+      H.offs.push(NET.on(rp(code, 'players'), function (p) { H.players = p || {}; H.plOk = true; hostRender(); }));
+      H.offs.push(NET.on(rp(code, 'ans'), function (a) { H.ans = a || {}; H.ansOk = true; }));
       H.offs.push(NET.on(rp(code, 'res'), function (r) { H.res = r || {}; hostRender(); }));
       H.offs.push(NET.on(rp(code, 'tv'), function (t) { H.tv = t; hostRender(); }));
       H.offs.push(NET.on(rp(code, 'meta'), function (m) { if (H.code === code && m && m.host && m.host !== uid && H.owner) { H.owner = false; toast('Otro dispositivo es ahora el anfitrión de esta sala.', 'bad'); } }));
@@ -2896,7 +2901,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     var rest = cand.slice(0, Math.max(0, g.nc - cu.length));
     return cu.concat(rest);
   }
-  function startRound() {
+  function startRound(pp) {
     var g = H.g; g.rn++; g.ty = tyFor(g, g.rn);
     if (g.ty === 'bi') {
       var ub = toArr(g.usedB), pool = []; var bg = g.bgrp || 'FCVL', okG = function (i) { return bg.indexOf(TGROUPS[i]) >= 0; };
@@ -2910,7 +2915,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       try { var rc = JSON.parse(localStorage.getItem('tf-recent') || '[]'); rc.push(L); localStorage.setItem('tf-recent', JSON.stringify(rc.slice(-8))); } catch (e) { }
     }
     var now = NET.now();
-    g.t0 = now + PREP; g.endAt = g.t0 + g.rd * 1000; g.stopBy = ''; g.stopN = ''; g.stopTs = 0; g.st = 'play'; g.vEnd = 0; g.rvAt = 0; g.nextAt = 0; g.pz = 0;
+    g.pp = pp || PREP_LONG; g.t0 = now + g.pp; g.endAt = g.t0 + g.rd * 1000; g.stopBy = ''; g.stopN = ''; g.stopTs = 0; g.st = 'play'; g.vEnd = 0; g.rvAt = 0; g.nextAt = 0; g.pz = 0;
     H.rows = null; H.doubt = null; H.hv = {};
     NET.update(rp(H.code), { rd: null, votes: null }).catch(quiet); pubG(); hostRender();
   }
@@ -2929,13 +2934,14 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     var g = H.g; g.gm++; g.st = 'lobby'; g.rn = 0; g.used = []; g.usedC = {}; g.usedB = []; g.ty = 'tf'; g.topic = ''; g.cats = []; g.L = ''; g.dbl = ''; g.stopBy = ''; g.stopN = ''; g.stopTs = 0; g.t0 = 0; g.endAt = 0; g.vEnd = 0; g.rvAt = 0; g.nextAt = 0; g.pz = 0;
     H.rows = null; H.doubt = null; H.hv = {}; NET.update(rp(H.code), { rd: null, votes: null, ans: null }).catch(quiet); pubG(); hostRender();
   }
-  function nextStep() { var g = H.g; if (g.rn >= g.tot) { g.st = 'over'; g.nextAt = 0; pubG(); hostRender(); } else startRound(); }
+  function nextStep(auto) { var g = H.g; if (g.rn >= g.tot) { g.st = 'over'; g.nextAt = 0; pubG(); hostRender(); } else startRound(auto === true ? PREP_AUTO : PREP_LONG); }
 
   /* --- fases --- */
   function playersList() { return Object.keys(H.players).filter(function (id) { return H.players[id] && H.players[id].name; }); }
   function ansOf(pid) { var a = H.ans[pid], g = H.g; return a && a.gm === g.gm && a.rn === g.rn ? a : null; }
   function hostTick() {
     var g = H.g; if (!H.owner || !g || g.pz) return; var now = NET.now();
+    if (!H.plOk || !H.ansOk) return;   // tras recargar, esperar a tener jugadores y respuestas antes de calcular
     if (g.st === 'play') {
       if (g.end === 'tb' && !g.stopBy) {
         var best = null;
@@ -2949,7 +2955,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     } else if (g.st === 'vote') {
       if (!H.rows) { compute(); return; }
     } else if (g.st === 'review') {
-      if (g.auto && g.nextAt && now >= g.nextAt) nextStep();
+      if (g.auto && g.nextAt && now >= g.nextAt) nextStep(true);
     }
   }
   function compute() {
@@ -3066,7 +3072,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       card.hidden = false; $('hRevT').textContent = 'Validar palabras dudosas'; $('hRevN').textContent = g.val === 't' ? 'Marca las palabras que no valen. Las que no marques cuentan como buenas. Cuando termines, pulsa el botón de continuar.' : g.ty === 'bi' ? 'Palabras que ha puesto un solo jugador. Marca las que no valen. Las que no marques cuentan como buenas.' : 'No están en mis listas. Marca si valen o no. Las que no marques cuentan como buenas.';
       var d = H.doubt, h = Object.keys(d).map(function (id) {
         var it = d[id], v = H.hv[id], p = H.players[it.p];
-        return '<div class="prow"><b>' + esc(p ? p.name : '?') + '</b><span class="grow">' + esc(catName(g, it.c)) + ': <b style="color:var(--ink)">' + esc(it.w) + '</b></span><button class="chip" data-hv="' + esc(id) + '|1" aria-pressed="' + (v === 1) + '" type="button">✔ Vale</button><button class="chip warn" data-hv="' + esc(id) + '|0" aria-pressed="' + (v === 0) + '" type="button">✖ No vale</button></div>';
+        return '<div class="vrow"><div class="vtop"><b>' + esc(p ? p.name : '?') + '</b><span>' + esc(g.ty === 'bi' ? 'Lluvia de ideas' : catName(g, it.c)) + '</span></div><div class="vword">' + esc(it.w) + '</div><div class="vbtns"><button class="chip" data-hv="' + esc(id) + '|1" aria-pressed="' + (v === 1) + '" type="button">✔ Vale</button><button class="chip warn" data-hv="' + esc(id) + '|0" aria-pressed="' + (v === 0) + '" type="button">✖ No vale</button></div></div>';
       }).join('');
       setHtml('hRevList', h || '<p class="none">No hay palabras dudosas.</p>'); return;
     }
@@ -3075,7 +3081,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       $('hRevT').textContent = 'Revisar palabras de la ronda'; $('hRevN').textContent = 'Pulsa el botón para dar por buena o mala una palabra. Los puntos se recalculan al momento.';
       var hb = Object.keys(r.ws || {}).sort(function (x, y) { return +x.slice(1) - +y.slice(1); }).map(function (id) {
         var x = r.ws[id], au = toArr(x.a), good = x.s === 'ok', who = au.map(function (p) { return r.nm[p] || '?'; }).join(', ');
-        return '<div class="prow"><b>' + esc(who) + '</b><span class="grow"><b style="color:var(--ink)">' + esc(x.w) + '</b> · ' + (good ? '+' + x.p : (x.o ? 'dada por mala' : 'mala')) + '</span><button class="chip' + (good ? ' warn' : '') + '" data-ovb="' + esc(id) + '" type="button">' + (good ? 'Marcar mala' : 'Marcar buena') + '</button></div>';
+        return '<div class="vrow"><div class="vtop"><b>' + esc(who) + '</b><span>' + (good ? '+' + x.p + ' puntos' : (x.o ? 'dada por mala' : 'mala')) + '</span></div><div class="vword">' + esc(x.w) + '</div><div class="vbtns one"><button class="chip' + (good ? ' warn' : '') + '" data-ovb="' + esc(id) + '" type="button">' + (good ? 'Marcar mala' : 'Marcar buena') + '</button></div></div>';
       }).join('');
       setHtml('hRevList', hb || '<p class="none">Nadie escribió palabras.</p>'); return;
     }
@@ -3085,7 +3091,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       pids.forEach(function (p) {
         var x = r.rows && r.rows[c] && r.rows[c][p]; if (!x || !x.w) return;
         var good = x.s === 'ok', why = good ? (x.o ? 'dada por buena' : (x.d ? 'repetida' : 'válida')) : (x.o ? 'dada por mala' : x.r === 'cor' ? 'muy corta (menos de 3 letras)' : x.r === 'ini' ? 'no empieza por la letra' : 'mala');
-        h2 += '<div class="prow"><b>' + esc(r.nm[p]) + '</b><span class="grow">' + esc(catName(g, c)) + ': <b style="color:var(--ink)">' + esc(x.w) + '</b> · ' + why + '</span><button class="chip' + (good ? ' warn' : '') + '" data-ov="' + esc(c + '|' + p) + '" type="button">' + (good ? 'Marcar mala' : 'Marcar buena') + '</button></div>';
+        h2 += '<div class="vrow"><div class="vtop"><b>' + esc(r.nm[p]) + '</b><span>' + esc(catName(g, c)) + ' · ' + why + '</span></div><div class="vword">' + esc(x.w) + '</div><div class="vbtns one"><button class="chip' + (good ? ' warn' : '') + '" data-ov="' + esc(c + '|' + p) + '" type="button">' + (good ? 'Marcar mala' : 'Marcar buena') + '</button></div></div>';
       });
     });
     setHtml('hRevList', h2 || '<p class="none">Nadie escribió palabras.</p>');
@@ -3119,7 +3125,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     if (g.st === 'vote') return { t: 'Finalizada la validación · continuar', f: function () { finalize(); } };
     if (g.st === 'review') {
       if (g.auto && !g.nextAt && g.rn < g.tot) return { t: 'Validación finalizada · siguiente ronda en 10 s', f: function () { g.nextAt = NET.now() + 10000; pubG(); hostRender(); } };
-      return { t: g.rn >= g.tot ? 'Ver el resultado final' : 'Siguiente ronda', f: nextStep };
+      return { t: g.rn >= g.tot ? 'Ver el resultado final' : 'Siguiente ronda', f: function () { nextStep(); } };
     }
     return { t: 'Nueva partida', f: hostNew };
   }
@@ -3277,7 +3283,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   }
   function saveAns(final) {
     var g = ON.g; if (!g || !ON.code || !ON.pid) return; var f = formVals();
-    var o = { gm: g.gm, rn: g.rn, a: f.a, n: f.n, v: f.v, f: final ? 1 : 0, ts: NET.now() }; if (ON.stopped) o.s = ON.stopped;
+    var o = { gm: g.gm, rn: g.rn, a: f.a, n: f.n, v: f.v, f: (final || ON.flushed === ON.rk) ? 1 : 0, ts: NET.now() }; if (ON.stopped) o.s = ON.stopped;
     NET.set(rp(ON.code, 'ans/' + ON.pid), o).catch(quiet);
   }
   $('pForm').addEventListener('input', function () { formTicks(); clearTimeout(ON.saveT); ON.saveT = setTimeout(function () { saveAns(false); }, 400); playRender(); });
@@ -3358,7 +3364,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   /* =====================================================================
      PANTALLA DE TV
      ===================================================================== */
-  var TV = { revSig: '', noAnim: false, code: null, g: null, players: {}, ans: {}, res: {}, rd: {}, votes: {}, offs: [], iv: null, rk: '', said: '', lastSec: -1, cdSec: -1, cdSaid: '', tst: -1, stopSeen: '', endSnd: '', overSnd: '', vsig: '', revN: 0, revKey: '', lastShow: '', metaSeen: false, rollL: '' };
+  var TV = { revSig: '', noAnim: false, code: null, g: null, players: {}, ans: {}, res: {}, rd: {}, votes: {}, offs: [], iv: null, rk: '', said: '', lastSec: -1, cdSec: -1, preSec: -1, cdSaid: '', tst: -1, stopSeen: '', endSnd: '', overSnd: '', vsig: '', revN: 0, revKey: '', lastShow: '', metaSeen: false, rollL: '' };
   function tvDetach() { TV.offs.forEach(function (f) { try { f(); } catch (e) {} }); TV.offs = []; if (TV.iv) { clearInterval(TV.iv); TV.iv = null; } }
   function tvAttach(code) {
     tvDetach(); TV.metaSeen = false; TV.code = code; TV.g = null; TV.rk = ''; TV.tst = -1; TV.revKey = ''; TV.overSnd = ''; lsSet('tf-tvroom', code);
@@ -3431,14 +3437,21 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     muSet(g.st === 'play' && !g.pz && now >= g.t0 && now < g.endAt, g.endAt - now <= 15000);
     if (g.st === 'play' || g.st === 'collect') {
       tvShow('tvPlay'); setTxt('tvPhase', g.st === 'play' ? (g.ty === 'bi' ? 'Ideas' : 'Ronda') + tot : 'Recogiendo'); $('tvPhase').className = 'tvpill go';
-      var rk = g.gm + '-' + g.rn; if (TV.rk !== rk) { TV.rk = rk; TV.said = ''; TV.lastSec = -1; TV.cdSec = -1; TV.endSnd = ''; TV.stopSeen = ''; TV.revKey = ''; if (now < g.t0 && TV.cdSaid !== g.gm + '-r' + (g.rn - 1) && TV.cdSaid !== 'g' + g.gm + '-r' + (g.rn - 1)) { var first = g.rn === 1; sayKey(first ? 'prep1' : (g.ty === 'bi' ? 'prepbi' : 'preptf'), g.vo, g.vn, first ? '¡Preparados! Que empiece el juego.' : '¡Preparados para la siguiente ronda de ' + (g.ty === 'bi' ? 'lluvia de ideas' : 'Tutti Frutti') + '!'); } }
-      var bi = g.ty === 'bi', pre = now < g.t0, roll = !bi && now < g.t0 - 2000, remain = Math.max(0, Math.ceil((g.endAt - now) / 1000)), over = g.st === 'collect' || now >= g.endAt;
+      var rk = g.gm + '-' + g.rn; if (TV.rk !== rk) { TV.rk = rk; TV.said = ''; TV.lastSec = -1; TV.cdSec = -1; TV.preSec = -1; TV.endSnd = ''; TV.stopSeen = ''; TV.revKey = ''; if (now < g.t0 && (g.pp || 0) >= 8000) { var first = g.rn === 1; sayKey(first ? 'prep1' : (g.ty === 'bi' ? 'prepbi' : 'preptf'), g.vo, g.vn, first ? '¡Preparados! Que empiece el juego.' : '¡Preparados para la siguiente ronda de ' + (g.ty === 'bi' ? 'lluvia de ideas' : 'Tutti Frutti') + '!'); } }
+      var bi = g.ty === 'bi', pre = now < g.t0, long = (g.pp || 0) >= 8000, roll = !bi && !long && now < g.t0 - 2000, remain = Math.max(0, Math.ceil((g.endAt - now) / 1000)), over = g.st === 'collect' || now >= g.endAt;
       var Lel = $('tvLetter');
       if (roll) { var rl = LET_E[Math.floor(Math.random() * LET_E.length)]; if (rl !== TV.rollL) { TV.rollL = rl; sfxTick(); } Lel.textContent = rl; Lel.className = 'tvletter roll'; }
       else if (bi) { Lel.textContent = '💡'; Lel.className = 'tvletter bulb'; TV.said = rk; }
+      else if (long && pre) { Lel.textContent = '?'; Lel.className = 'tvletter'; }
       else { Lel.textContent = g.L; Lel.className = 'tvletter'; if (TV.said !== rk) { TV.said = rk; if (now < g.t0 + 3000) sayLetter(g.L, g.vo, g.vn); } }
       var T = $('tvTime');
-      if (pre) { T.textContent = Math.ceil((g.t0 - now) / 1000); T.className = 'tvtime pre'; $('tvBarI').style.width = '100%'; }
+      if (pre) {
+        var ps = Math.ceil((g.t0 - now) / 1000); T.textContent = ps; T.className = 'tvtime pre'; $('tvBarI').style.width = '100%';
+        if (long && !g.pz) {
+          $('tvCd').hidden = false; setTxt('tvCdK', g.rn === 1 ? '¡Preparados para comenzar la partida!' : '¡Preparados para la siguiente prueba!'); setTxt('tvCdT', tyName(g.ty)); setTxt('tvCdN', String(ps));
+          if (ps >= 1 && ps <= 10 && ps !== TV.preSec) { TV.preSec = ps; sfxBeep(ps === 1); }
+        }
+      }
       else {
         T.textContent = over ? '0' : String(remain); T.className = 'tvtime' + (remain <= 10 ? ' low' : '');
         $('tvBarI').style.width = Math.max(0, Math.min(100, (g.endAt - now) / ((g.rd || g.dur) * 10))) + '%';
