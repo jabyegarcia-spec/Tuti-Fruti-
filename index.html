@@ -96,13 +96,15 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
 @media (prefers-reduced-motion: no-preference) { .logo.xl span { animation: bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .09s); } @keyframes bob { 0%, 100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(calc(var(--r) * -1)) translateY(-.09em); } } }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; } .brand .ico { width: 46px; height: 46px; border-radius: 12px; flex: none; } .brand .logo { font-size: 2.2rem; }
 #tvPause { position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vw; text-align: center; background: rgba(43,10,18,.9); font-family: var(--font-display); color: #fff; } #tvPause .b { font-size: 12vw; font-weight: 800; color: #FAD02C; } #tvPause .w { font-size: 3.4vw; font-weight: 700; }
-/* config del anfitrión */
+/* config del presentador */
 .cfgrow { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-.cfgrow > .lbl { font-weight: 800; font-size: .95rem; color: #2a4cb8; }
-#hCfg { background: #e9efff; border: 2px solid #aebff0; }
-#hCfg > h2 { align-self: flex-start; background: #2a4cb8; color: #fff; padding: 6px 16px; border-radius: 999px; font-size: 1.15rem; }
-#hCfg .cfgrow { background: #fff; border: 1px solid #c9d5f6; border-radius: 12px; padding: 10px 12px; }
-#hCfg .note { color: #2a4cb8; }
+.cfgrow > .lbl { font-weight: 800; font-size: .95rem; color: #7a5200; }
+#hCfg { background: #fff3cf; border: 2px solid #f0cf72; }
+#hCfg > h2 { align-self: flex-start; background: var(--gold); color: var(--gold-ink); padding: 6px 16px; border-radius: 999px; font-size: 1.15rem; }
+#hCfg .cfgrow { background: #fff; border: 1px solid #f0dca0; border-radius: 12px; padding: 10px 12px; }
+#hCfg .note { color: #7a5200; }
+#hMain, #hMain2 { background: var(--lime); color: var(--lime-ink); }
+#hMain:disabled, #hMain2:disabled { opacity: .55; }
 #hRevList #hMain2 { margin-top: 6px; }
 .cus { display: flex; flex-wrap: wrap; gap: 6px; }
 .cus .chip { min-height: 34px; }
@@ -214,15 +216,15 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
     <h2>¿Cómo quieres entrar?</h2>
     <div class="roles">
       <button class="role" id="rTv" type="button"><b>Pantalla de TV</b><span>Enseña la letra, el tiempo y las respuestas. Ábrelo en la Fire TV.</span></button>
-      <button class="role" id="rHost" type="button"><b>Anfitrión</b><span>Maneja la partida desde el móvil: categorías, tiempo y rondas.</span></button>
+      <button class="role" id="rHost" type="button"><b>Presentador</b><span>Maneja la partida desde el móvil: categorías, tiempo y rondas.</span></button>
       <button class="role" id="rPlay" type="button"><b>Jugador</b><span>Entra con el código de la sala y escribe una palabra por categoría.</span></button>
     </div>
   </div>
-  <div class="ver">Jaby Versión 01.01.27 11:40</div>
+  <div class="ver">Jaby Versión 01.01.27 23:21</div>
 </section>
 
 <section id="s-host" class="wrap" hidden>
-  <header class="top rolehdr"><div><div class="brand"><img class="ico" data-ico alt=""><h1 class="logo" data-logo></h1></div><h2 class="rl">Anfitrión</h2><button class="chip ghost homebtn" id="hHome" type="button">Inicio</button></div></header>
+  <header class="top rolehdr"><div><div class="brand"><img class="ico" data-ico alt=""><h1 class="logo" data-logo></h1></div><h2 class="rl">Presentador</h2><button class="chip ghost homebtn" id="hHome" type="button">Inicio</button></div></header>
   <div class="card" id="hConn">
     <h2>Conectar con la sala</h2>
     <p class="note">Escribe el código que sale en la pantalla de TV.</p>
@@ -247,7 +249,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
       <h2>Ajustes de la partida</h2>
       <div class="cfgrow"><span class="lbl">Pruebas de la partida</span><div class="row"><button class="chip" data-k="mode" data-v="mix" type="button">Tutti Frutti y lluvia de ideas</button><button class="chip" data-k="mode" data-v="tf" type="button">Solo Tutti Frutti</button><button class="chip" data-k="mode" data-v="bi" type="button">Solo lluvia de ideas</button></div></div>
       <div class="cfgrow"><span class="lbl">Rondas</span><div class="row"><button class="chip" data-k="tot" data-v="5" type="button">5</button><button class="chip" data-k="tot" data-v="7" type="button">7</button><button class="chip" data-k="tot" data-v="10" type="button">10</button></div></div>
-      <div class="cfgrow"><span class="lbl">Categorías</span><div class="row">
+      <div class="cfgrow"><span class="lbl">Categorías Tutti Frutti</span><div class="row">
         <button class="chip" data-k="pk" data-v="fam" type="button">Familia y niños</button><button class="chip" data-k="pk" data-v="cul" type="button">Cultura</button><button class="chip" data-k="pk" data-v="mix" type="button">Mixta</button><button class="chip" data-k="pk" data-v="nav" type="button">Navidad</button><button class="chip" data-k="pk" data-v="all" type="button">Todas</button></div></div>
       <div class="cfgrow"><span class="lbl">Categorías por ronda</span><div class="row"><button class="chip" data-k="nc" data-v="5" type="button">5</button><button class="chip" data-k="nc" data-v="6" type="button">6</button><button class="chip" data-k="nc" data-v="8" type="button">8</button></div></div>
       <div class="cfgrow"><span class="lbl">Tiempo por ronda (ambas pruebas)</span><div class="row"><button class="chip" data-k="dur" data-v="60" type="button">60 s</button><button class="chip" data-k="dur" data-v="90" type="button">90 s</button><button class="chip" data-k="dur" data-v="120" type="button">120 s</button></div></div>
@@ -256,18 +258,11 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
       <div class="cfgrow"><span class="lbl">Siguiente ronda</span><div class="row"><button class="chip" id="cfgAuto" type="button" aria-pressed="true">Automática</button></div></div>
       <p class="note" id="cfgNote"></p>
     </div>
-    <div class="card">
-      <h2>Voz de la TV</h2>
-      <div class="row" id="vRow"></div>
-      <div class="row" id="vNav" hidden></div>
-      <button class="chip" id="vTest" type="button">Probar en la TV</button>
-      <p class="note" id="vNote"></p>
-    </div>
     <div class="card"><h2>Jugadores</h2><div class="plist" id="hPlayers"></div></div>
     <div class="card"><h2>Marcador de la partida</h2><div id="hScore"></div></div>
     <div class="card"><h2>Opciones de sala</h2><p class="note" id="hRoomNote"></p><div class="row"><button class="chip" id="hNewRoom" type="button">Crear sala nueva</button><button class="chip" id="hSwitch" type="button">Cambiar de sala</button><button class="chip" id="hLeave2" type="button">Salir</button><button class="chip warn" id="hDelRoom" type="button">Borrar esta sala</button></div></div>
   </div>
-  <div class="ver">Jaby Versión 01.01.27 11:40</div>
+  <div class="ver">Jaby Versión 01.01.27 23:21</div>
 </section>
 
 <section id="s-play" class="wrap" hidden>
@@ -293,11 +288,11 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
     <div class="card" id="pRes" hidden><h2 id="pResT">Tus respuestas</h2><div id="pResList"></div><p class="note" id="pNext" style="font-weight:700"></p><div class="big" id="pCd" hidden style="font-size:5rem;text-align:center;color:var(--accent)"></div></div>
     <div class="card"><h2>Marcador</h2><div id="pScore"></div></div>
   </div>
-  <div class="ver">Jaby Versión 01.01.27 11:40</div>
+  <div class="ver">Jaby Versión 01.01.27 23:21</div>
 </section>
 
 <section id="s-tv" hidden>
-  <div class="tvh"><div class="logo tvlogo" data-logo></div><span class="tvpill" id="tvPhase">En espera</span><div class="sp"></div><div class="tvroom">Sala <b id="tvCode">····</b></div><button class="tvbtn" id="tvOpt" type="button">Opciones de sala</button><button class="tvbtn" id="tvSnd" type="button" aria-pressed="false">Activar sonido</button></div>
+  <div class="tvh"><div class="logo tvlogo" data-logo></div><span class="tvpill" id="tvPhase">En espera</span><div class="sp"></div><div class="tvroom">Sala <b id="tvCode">····</b></div><button class="tvbtn" id="tvOpt" type="button">Opciones de sala</button><button class="tvbtn" id="tvSnd" type="button" aria-pressed="false">Voz Noel</button></div>
   <div class="tvbody tvlobby" id="tvLobby">
     <div class="tvbox"><h3>Únete desde el móvil</h3><div class="tvsm" id="tvUrl"></div><div class="tvcode" id="tvCode2">····</div><div class="tvsm">Abre la web, pulsa <b>Jugador</b> y escribe este código. O escanea el QR.</div><div class="tvqr" id="tvQr" style="margin-top:1.2vw"></div></div>
     <div class="tvcol"><div class="tvbox" style="flex:1"><h3>Jugadores · <span id="tvPCount">0</span></h3><div class="tvchips" id="tvPlayers"></div><div class="tvsm" id="tvLobbyMsg" style="margin-top:1vw"></div></div><div class="tvbox" id="tvNightL" hidden><h3>Marcador</h3><div id="tvNightLB"></div></div></div>
@@ -323,7 +318,7 @@ header.top.home { flex-direction: column; align-items: center; justify-content: 
   <div id="tvCd" hidden><div class="k" id="tvCdK"></div><div class="n" id="tvCdN">0</div><div class="t" id="tvCdT"></div></div>
   <div id="tvAnn" hidden><div class="b">¡BASTA!</div><div class="w" id="tvAnnW"></div></div>
   <div class="conf" id="tvConf" hidden></div>
-  <div class="ver tvver">Jaby Versión 01.01.27 11:40</div>
+  <div class="ver tvver">Jaby Versión 01.01.27 23:21</div>
 </section>
 
 <script>//---------------------------------------------------------------------
@@ -2787,7 +2782,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       }
     };
   })();
-  function niceErr(e) { var m = (e && e.message) || ''; return /permission/i.test(m) ? 'Sin permiso. Puede que esa sala ya tenga otro anfitrión.' : (m || 'Error de conexión'); }
+  function niceErr(e) { var m = (e && e.message) || ''; return /permission/i.test(m) ? 'Sin permiso. Puede que esa sala ya tenga otro presentador.' : (m || 'Error de conexión'); }
   function rp(code, sub) { return 'tf/' + code + (sub ? '/' + sub : ''); }
   function createRoom(asHost) {
     function attempt(n) {
@@ -2824,7 +2819,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
   }
 
   /* =====================================================================
-     ANFITRIÓN
+     PRESENTADOR
      ===================================================================== */
   var H = { code: null, g: null, players: {}, ans: {}, hv: {}, rd: {}, res: {}, tv: null, offs: [], iv: null, wl: null, owner: false, colAt: 0, rows: null, doubt: null, confirmNew: null, confirmDel: null };
   function defG() { return { gm: 1, st: 'lobby', rn: 0, tot: 10, pk: 'fam', nc: 6, dur: 60, end: 'tb', lt: 'a', bdur: 60, val: 't', cu: [], auto: 1, vo: 'santa', vn: '', tst: 0, used: [], L: '', cats: [], dbl: '', t0: 0, endAt: 0, stopBy: '', stopN: '', stopTs: 0, vEnd: 0, rvAt: 0, nextAt: 0, pz: 0, ty: 'tf', mode: 'mix', bdur: 60, bgrp: 'FL', rd: 60, topic: '', usedB: [] }; }
@@ -2841,7 +2836,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     if (!uid) return Promise.reject(new Error('No se pudo iniciar sesión en Firebase. Comprueba que el acceso anónimo está activado.'));
     return NET.get(rp(code, 'meta')).then(function (meta) {
       if (!meta) throw new Error('No existe esa sala. Mira el código en la pantalla de TV.');
-      if (meta.host && meta.host !== uid) throw new Error('Esa sala ya tiene otro anfitrión.');
+      if (meta.host && meta.host !== uid) throw new Error('Esa sala ya tiene otro presentador.');
       return NET.set(rp(code, 'meta/host'), uid);
     }).then(function () { return NET.get(rp(code, 'g')); }).then(function (g) {
       hostDetach(); H.code = code; H.owner = true; lsSet('tf-hroom', code);
@@ -2852,7 +2847,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       H.offs.push(NET.on(rp(code, 'ans'), function (a) { H.ans = a || {}; H.ansOk = true; }));
       H.offs.push(NET.on(rp(code, 'res'), function (r) { H.res = r || {}; hostRender(); }));
       H.offs.push(NET.on(rp(code, 'tv'), function (t) { H.tv = t; hostRender(); }));
-      H.offs.push(NET.on(rp(code, 'meta'), function (m) { if (H.code === code && m && m.host && m.host !== uid && H.owner) { H.owner = false; toast('Otro dispositivo es ahora el anfitrión de esta sala.', 'bad'); } }));
+      H.offs.push(NET.on(rp(code, 'meta'), function (m) { if (H.code === code && m && m.host && m.host !== uid && H.owner) { H.owner = false; toast('Otro dispositivo es ahora el presentador de esta sala.', 'bad'); } }));
       H.iv = setInterval(hostTick, 400); wakeOn();
       $('hConn').hidden = true; $('hPanel').hidden = false; $('hRoom').textContent = code; hostInvite(code); hostRender();
     });
@@ -3125,7 +3120,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     if (g.st === 'collect') return { t: 'Recogiendo respuestas…', d: 1 };
     if (g.st === 'vote') return { t: 'Finalizar validación', f: function () { finalize(); } };
     if (g.st === 'review') {
-      if (g.auto && !g.nextAt && g.rn < g.tot) return { t: 'Continuar partida · siguiente ronda en 10 s', f: function () { g.nextAt = NET.now() + 10000; pubG(); hostRender(); } };
+      if (g.auto && !g.nextAt && g.rn < g.tot) return { t: 'Continuar partida', f: function () { g.nextAt = NET.now() + 10000; pubG(); hostRender(); } };
       return { t: g.rn >= g.tot ? 'Ver el resultado final' : 'Siguiente ronda', f: function () { nextStep(); } };
     }
     return { t: 'Nueva partida', f: hostNew };
@@ -3145,17 +3140,12 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     $('hInfo').textContent = pl.length + (pl.length === 1 ? ' jugador' : ' jugadores') + (H.tv && H.tv.v != null ? ' · TV conectada' : '');
     var L = $('hLetter'); L.textContent = g.st !== 'lobby' && gnow(g) >= g.t0 && (g.L || g.ty === 'bi') ? (g.ty === 'bi' ? '💡' : g.L) : '?'; L.className = 'letter' + (L.textContent === '?' ? ' q' : '');
     var b = $('hStatus'); b.className = 'banner ' + st[2]; b.innerHTML = esc(st[0]) + '<small>' + esc(st[1]) + '</small>';
-    var m = hostMainState(); $('hMain').textContent = m.t; $('hMain').disabled = !!m.d || !H.owner || (!!g.pz && g.st !== 'lobby' && g.st !== 'over');
+    var m = hostMainState(); $('hMain').hidden = g.st === 'review'; $('hMain').textContent = m.t; $('hMain').disabled = !!m.d || !H.owner || (!!g.pz && g.st !== 'lobby' && g.st !== 'over');
     var hp = $('hPause'); hp.hidden = g.st === 'lobby' || g.st === 'over'; hp.textContent = g.pz ? 'Reanudar partida' : 'Pausar partida';
     $('hNewGame').hidden = g.st === 'lobby' || g.st === 'over';
     Array.prototype.forEach.call(document.querySelectorAll('#hCfg [data-k]'), function (c) { c.setAttribute('aria-pressed', (c.getAttribute('data-k') === 'bgrp' ? (c.getAttribute('data-v') === 'all' ? String(g.bgrp).length === 4 : String(g.bgrp).indexOf(c.getAttribute('data-v')) >= 0) : String(g[c.getAttribute('data-k')]) === c.getAttribute('data-v')) ? 'true' : 'false'); });
     $('cfgAuto').setAttribute('aria-pressed', g.auto ? 'true' : 'false');
     $('cfgNote').textContent = (g.end === 'tb' ? '¡BASTA! se puede pulsar cuando todo está rellenado (6 palabras en la lluvia de ideas) y corta la ronda al instante. ' : '') + (g.val === 'v' ? 'Las palabras que no están en mis listas las validas tú.' : 'Solo cuentan las repetidas; no se comprueba nada más.') + (g.mode === 'tf' ? '' : ' Lluvia de ideas: 6 palabras; 10 puntos si solo la tiene un jugador, 4 si dos, 2 si tres o más.');
-    // voz
-    $('vRow').innerHTML = ['santa', 'dora', 'alex', 'nav'].map(function (k) { return '<button class="chip" data-v="' + k + '" type="button" aria-pressed="' + (g.vo === k) + '">' + VNAMES[k] + '</button>'; }).join('');
-    var tvv = H.tv && H.tv.v ? String(H.tv.v).split('|').filter(Boolean) : [];
-    $('vNav').hidden = g.vo !== 'nav'; $('vNav').innerHTML = tvv.map(function (n) { return '<button class="chip" data-vn="' + esc(n) + '" type="button" aria-pressed="' + (g.vn === n) + '">' + esc(n) + '</button>'; }).join('');
-    $('vNote').textContent = g.vo === 'nav' ? (tvv.length ? 'Voces en español de la TV. Elige una y pulsa Probar.' : 'La TV no ha enviado sus voces. Si no suena, usa Papá Noel, Dora o Alex.') : 'Voz grabada. Suena igual en cualquier TV.';
     $('hPlayers').innerHTML = pl.length ? pl.map(function (id) { var a = ansOf(id), p = H.players[id]; return '<div class="prow"><b>' + esc(p.name) + '</b><span class="grow">' + (g.st === 'play' && a ? (g.ty === 'bi' ? (a.n || 0) + ' palabras' : (a.n || 0) + ' de ' + g.cats.length + ' rellenas') : '') + '</span><button class="chip warn" data-kick="' + esc(id) + '" type="button">Quitar</button></div>'; }).join('') : '<p class="none">Todavía no ha entrado nadie.</p>';
     $('hScore').innerHTML = rankHtml(rank(H.res, H.players, g.gm), false, 10);
     reviewList();
@@ -3180,9 +3170,6 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     else { var k = t.getAttribute('data-k'), v = t.getAttribute('data-v'); g[k] = /^\d+$/.test(v) ? +v : v; }
     pubG(); hostRender();
   });
-  $('vRow').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-v]') : null; if (!b || !H.g) return; H.g.vo = b.getAttribute('data-v'); pubG(); hostRender(); });
-  $('vNav').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-vn]') : null; if (!b || !H.g) return; H.g.vn = b.getAttribute('data-vn'); pubG(); hostRender(); });
-  $('vTest').addEventListener('click', function () { if (!H.g) return; H.g.tst = (H.g.tst || 0) + 1; pubG(); toast('Sonando en la TV (si tiene el sonido activado).'); });
   $('hPlayers').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-kick]') : null; if (!b || !H.code) return; var id = b.getAttribute('data-kick'); NET.remove(rp(H.code, 'players/' + id)).catch(quiet); NET.remove(rp(H.code, 'ans/' + id)).catch(quiet); });
   $('rHost').addEventListener('click', function () { go('host'); var s = lsGet('tf-hroom'); if (s && !H.code) { $('hCode').value = s; hostConnect(s, false); } });
   $('hHome').addEventListener('click', function () { go('home'); });
@@ -3211,7 +3198,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       ON.offs.push(NET.on(rp(code, 'res'), function (r) { ON.res = r || {}; playRender(); }));
       ON.offs.push(NET.on(rp(code, 'players/' + pid), function (p) {
         if (p) { ON.seen = true; return; }
-        if (ON.seen) { var c = ON.code; playLeave(); lsSet('tf-room', null); $('pGame').hidden = true; $('pJoin').hidden = false; $('pMsg').textContent = 'El anfitrión te ha quitado de la sala ' + c + '.'; }
+        if (ON.seen) { var c = ON.code; playLeave(); lsSet('tf-room', null); $('pGame').hidden = true; $('pJoin').hidden = false; $('pMsg').textContent = 'El presentador te ha quitado de la sala ' + c + '.'; }
       }));
       ON.iv = setInterval(playRender, 300);
       $('pJoin').hidden = true; $('pGame').hidden = false; $('pMsg').textContent = ''; $('pWho').textContent = name; $('pInfo').textContent = 'Sala ' + code; playRender();
@@ -3298,7 +3285,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     var mr = g ? myRank(g) : { rk: [], pos: -1, pts: 0 };
     $('pScore').innerHTML = rankHtml(mr.rk, false, 12); $('pPts').textContent = mr.pts; $('pPtsR').textContent = mr.rds + (mr.rds === 1 ? ' ronda' : ' rondas');
     if (!g || st === 'lobby') {
-      L.textContent = '?'; L.className = 'letter q'; ban.className = 'banner'; ban.innerHTML = 'Esperando a que empiece<small>El anfitrión pulsará Empezar partida.</small>';
+      L.textContent = '?'; L.className = 'letter q'; ban.className = 'banner'; ban.innerHTML = 'Esperando a que empiece<small>El presentador pulsará Empezar partida.</small>';
       clock.hidden = bar.hidden = form.hidden = bas.hidden = true; hint.textContent = ''; return;
     }
     if (st === 'play' || st === 'collect') {
@@ -3335,7 +3322,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
         $('pResT').textContent = 'Lluvia de ideas · ' + r.topic + ' · +' + mine + ' puntos';
         var mw = Object.keys(r.ws || {}).sort(function (x, y) { return +x.slice(1) - +y.slice(1); }).filter(function (id) { return toArr(r.ws[id].a).indexOf(ON.pid) >= 0; });
         setHtml('pResList', mw.map(function (id) { var x = r.ws[id], uq = toArr(x.a).length === 1, cls = x.s === 'ok' ? (uq ? 'ok' : 'd') : 'x';
-          return '<div class="rrow ' + cls + '"><span class="w" style="flex:1">' + esc(x.w) + (x.s === 'x' ? ' <small class="sub">(' + (x.o ? 'el anfitrión la da por mala' : 'mala') + ')</small>' : (uq ? ' <small class="sub">(solo tú)</small>' : ' <small class="sub">(repetida)</small>')) + '</span><span class="p">' + (x.p ? '+' + x.p : '✕') + '</span></div>'; }).join('') || '<p class="none">No escribiste ninguna palabra.</p>');
+          return '<div class="rrow ' + cls + '"><span class="w" style="flex:1">' + esc(x.w) + (x.s === 'x' ? ' <small class="sub">(' + (x.o ? 'el presentador la da por mala' : 'mala') + ')</small>' : (uq ? ' <small class="sub">(solo tú)</small>' : ' <small class="sub">(repetida)</small>')) + '</span><span class="p">' + (x.p ? '+' + x.p : '✕') + '</span></div>'; }).join('') || '<p class="none">No escribiste ninguna palabra.</p>');
         $('pNext').textContent = g.pz ? '⏸ Partida en pausa' : nin0 < 0 ? 'Esperando al presentador…' : nlab + (nin0 <= 10 ? '' : ' en ' + nin0 + ' s');
         $('pCd').hidden = !(nin0 >= 0 && nin0 <= 10 && !g.pz); $('pCd').textContent = nin0; return;
       }
@@ -3343,7 +3330,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       $('pResT').textContent = 'Ronda ' + r.rn + ' · letra ' + r.L + ' · +' + mine + ' puntos';
       var rows = toArr(r.cats).map(function (c) {
         var x = r.rows && r.rows[c] && r.rows[c][ON.pid] || { w: '', s: 'e', p: 0 }, cls = x.s === 'ok' ? (x.d ? 'd' : 'ok') : x.s === 'x' ? 'x' : 'e';
-        return '<div class="rrow ' + cls + '"><span class="c">' + esc(catName(g, c)) + (c === r.dbl ? ' ×2' : '') + '</span><span class="w">' + (x.w ? esc(x.w) : 'sin palabra') + (x.d ? ' <small class="sub">(repetida)</small>' : '') + (x.s === 'x' && x.w ? ' <small class="sub">(' + (x.o ? 'el anfitrión la da por mala' : x.r === 'ini' ? 'no empieza por la letra' : 'perdió la votación') + ')</small>' : '') + (x.s === 'ok' && x.o ? ' <small class="sub">(dada por buena)</small>' : '') + '</span><span class="p">' + (x.p ? '+' + x.p : (x.s === 'x' ? '✕' : '0')) + '</span></div>';
+        return '<div class="rrow ' + cls + '"><span class="c">' + esc(catName(g, c)) + (c === r.dbl ? ' ×2' : '') + '</span><span class="w">' + (x.w ? esc(x.w) : 'sin palabra') + (x.d ? ' <small class="sub">(repetida)</small>' : '') + (x.s === 'x' && x.w ? ' <small class="sub">(' + (x.o ? 'el presentador la da por mala' : x.r === 'ini' ? 'no empieza por la letra' : 'perdió la votación') + ')</small>' : '') + (x.s === 'ok' && x.o ? ' <small class="sub">(dada por buena)</small>' : '') + '</span><span class="p">' + (x.p ? '+' + x.p : (x.s === 'x' ? '✕' : '0')) + '</span></div>';
       }).join('');
       if (r.bonus && r.stop === ON.pid) rows += '<div class="rrow ok"><span class="c">¡BASTA!</span><span class="w">Cortaste la ronda con todo bien</span><span class="p">+' + r.bonus + '</span></div>';
       setHtml('pResList', rows);
@@ -3365,7 +3352,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     $('tvCode').textContent = code; $('tvCode2').textContent = code;
     var base = location.href.split('#')[0]; $('tvUrl').textContent = base.replace(/^https?:\/\//, '');
     try { var qr = qrcode(0, 'M'); qr.addData(base + '#j=' + code); qr.make(); $('tvQr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { $('tvQr').innerHTML = ''; }
-    $('tvLobbyMsg').textContent = 'Esperando al anfitrión…';
+    $('tvLobbyMsg').textContent = 'Esperando al presentador…';
     TV.offs.push(NET.on(rp(code, 'g'), function (g) { TV.g = normG(g); tvRender(); }));
     TV.offs.push(NET.on(rp(code, 'players'), function (p) { TV.players = p || {}; tvRender(); }));
     TV.offs.push(NET.on(rp(code, 'ans'), function (a) { TV.ans = a || {}; }));
@@ -3390,16 +3377,19 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     NET.get(rp(c, 'meta')).then(function (m) { if (!m) { $('tvMMsg').textContent = 'No existe esa sala.'; return; } tvAttach(c); tvMenu(false); }).catch(function (e) { $('tvMMsg').textContent = niceErr(e); });
   });
   function tvStart() {
-    go('tv'); $('tvLobbyMsg').textContent = 'Conectando…'; soundOn = false; tvSndRender(); setTimeout(function () { $('tvSnd').focus(); }, 60);
+    go('tv'); $('tvLobbyMsg').textContent = 'Conectando…'; soundOn = true; TV.vo = lsGet('tf-tvvoice') === 'nav' ? 'nav' : 'santa'; tvSndRender(); setTimeout(function () { $('tvSnd').focus(); }, 60);
     NET.init().then(function () {
       var saved = lsGet('tf-tvroom');
       return saved ? NET.get(rp(saved, 'meta')).then(function (m) { return m ? saved : createRoom(false); }) : createRoom(false);
     }).then(tvAttach).catch(function (e) { $('tvLobbyMsg').textContent = (e && e.message) || 'No se pudo conectar'; });
   }
-  function tvSndRender() { var b = $('tvSnd'); b.textContent = soundOn ? 'Sonido: sí' : 'Activar sonido'; b.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); }
+  function tvSndRender() { var b = $('tvSnd'); b.textContent = TV.vo === 'nav' ? 'Voz TV' : 'Voz Noel'; b.setAttribute('aria-pressed', 'true'); }
   $('tvSnd').addEventListener('click', function () {
-    soundOn = !soundOn; if (!soundOn) muStop(); if (soundOn) { unlock(); sfxBeep(true); var g = TV.g; setTimeout(function () { sayLetter('M', g ? g.vo : 'santa', g ? g.vn : ''); }, 350); } else stopVoice(); tvSndRender();
+    TV.vo = TV.vo === 'nav' ? 'santa' : 'nav'; lsSet('tf-tvvoice', TV.vo); soundOn = true; unlock(); tvSndRender();
+    setTimeout(function () { sayLetter('M', TV.vo, ''); }, 200);
   });
+  document.addEventListener('click', function () { if (soundOn) unlock(); });
+  document.addEventListener('keydown', function () { if (soundOn) unlock(); });
   $('rTv').addEventListener('click', function () { location.hash = '#tv'; tvStart(); });
   function confetti() {
     var cols = ['#ffb703', '#e5398a', '#fb8500', '#8ecae6', '#9be564', '#ffffff'], h = '';
@@ -3419,25 +3409,25 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
     $('tvPause').hidden = !(g && g.pz && g.st !== 'lobby' && g.st !== 'over');
     $('tvCd').hidden = true;
     var np = Object.keys(TV.players).filter(function (id) { return TV.players[id] && TV.players[id].name; }).length;
-    if (g && TV.tst >= 0 && g.tst !== TV.tst) sayLetter('M', g.vo, g.vn);
+    if (g && TV.tst >= 0 && g.tst !== TV.tst) sayLetter('M', TV.vo, '');
     TV.tst = g ? (g.tst || 0) : -1;
     if (!g || g.st === 'lobby') {
       muSet(false); tvShow('tvLobby'); setTxt('tvPhase', 'En espera'); $('tvPhase').className = 'tvpill';
       setTxt('tvPCount', String(np)); setHtml('tvPlayers', tvChips(null, false) || '<span class="tvsm">Todavía no ha entrado nadie.</span>');
-      if (g) $('tvLobbyMsg').textContent = np ? 'Cuando estén todos, el anfitrión empieza la partida.' : '';
+      if (g) $('tvLobbyMsg').textContent = np ? 'Cuando estén todos, el presentador empieza la partida.' : '';
       TV.rk = ''; TV.overSnd = ''; return;
     }
     var key = 'g' + g.gm + '-r' + g.rn, tot = ' ' + g.rn + '/' + g.tot;
     muSet(g.st === 'play' && !g.pz && now >= g.t0 && now < g.endAt, g.endAt - now <= 15000);
     if (g.st === 'play' || g.st === 'collect') {
       tvShow('tvPlay'); setTxt('tvPhase', g.st === 'play' ? (g.ty === 'bi' ? 'Ideas' : 'Ronda') + tot : 'Recogiendo'); $('tvPhase').className = 'tvpill go';
-      var rk = g.gm + '-' + g.rn; if (TV.rk !== rk) { TV.rk = rk; TV.said = ''; TV.lastSec = -1; TV.cdSec = -1; TV.preSec = -1; TV.endSnd = ''; TV.stopSeen = ''; TV.revKey = ''; if (now < g.t0 && (g.pp || 0) >= 8000) { var first = g.rn === 1, tn = g.ty === 'bi' ? 'Lluvia de ideas' : 'Tutti Frutti'; sayKey((first ? 'ini' : 'sig') + (g.ty === 'bi' ? 'bi' : 'tf'), g.vo, g.vn, (first ? '¡Preparados para comenzar la partida! ' : '¡Preparados para la siguiente prueba! ') + tn + '.'); } }
+      var rk = g.gm + '-' + g.rn; if (TV.rk !== rk) { TV.rk = rk; TV.said = ''; TV.lastSec = -1; TV.cdSec = -1; TV.preSec = -1; TV.endSnd = ''; TV.stopSeen = ''; TV.revKey = ''; if (now < g.t0 && (g.pp || 0) >= 8000) { var first = g.rn === 1, tn = g.ty === 'bi' ? 'Lluvia de ideas' : 'Tutti Frutti'; sayKey((first ? 'ini' : 'sig') + (g.ty === 'bi' ? 'bi' : 'tf'), TV.vo, '', (first ? '¡Preparados para comenzar la partida! ' : '¡Preparados para la siguiente prueba! ') + tn + '.'); } }
       var bi = g.ty === 'bi', pre = now < g.t0, long = (g.pp || 0) >= 8000, roll = !bi && !long && now < g.t0 - 2000, remain = Math.max(0, Math.ceil((g.endAt - now) / 1000)), over = g.st === 'collect' || now >= g.endAt;
       var Lel = $('tvLetter');
       if (roll) { var rl = LET_E[Math.floor(Math.random() * LET_E.length)]; if (rl !== TV.rollL) { TV.rollL = rl; sfxTick(); } Lel.textContent = rl; Lel.className = 'tvletter roll'; }
       else if (bi) { Lel.textContent = '💡'; Lel.className = 'tvletter bulb'; TV.said = rk; }
       else if (long && pre) { Lel.textContent = '?'; Lel.className = 'tvletter'; }
-      else { Lel.textContent = g.L; Lel.className = 'tvletter'; if (TV.said !== rk) { TV.said = rk; if (now < g.t0 + 3000) sayLetter(g.L, g.vo, g.vn); } }
+      else { Lel.textContent = g.L; Lel.className = 'tvletter'; if (TV.said !== rk) { TV.said = rk; if (now < g.t0 + 3000) sayLetter(g.L, TV.vo, ''); } }
       var T = $('tvTime');
       if (pre) {
         var ps = Math.ceil((g.t0 - now) / 1000); T.textContent = ps; T.className = 'tvtime pre'; $('tvBarI').style.width = '100%';
@@ -3450,9 +3440,9 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
         T.textContent = over ? '0' : String(remain); T.className = 'tvtime' + (remain <= 10 ? ' low' : '');
         $('tvBarI').style.width = Math.max(0, Math.min(100, (g.endAt - now) / ((g.rd || g.dur) * 10))) + '%';
         if (!over && remain <= 5 && remain >= 1 && remain !== TV.lastSec) { TV.lastSec = remain; sfxBeep(remain === 1); }
-        if (over && TV.endSnd !== rk) { TV.endSnd = rk; sfxEnd(); if (!g.stopBy) sayKey('fin', g.vo, g.vn, '¡Se acabó el tiempo!'); }
+        if (over && TV.endSnd !== rk) { TV.endSnd = rk; sfxEnd(); if (!g.stopBy) sayKey('fin', TV.vo, '', '¡Se acabó el tiempo!'); }
       }
-      if (g.stopBy && TV.stopSeen !== rk) { TV.stopSeen = rk; sayKey('basta', g.vo, g.vn, '¡Basta!'); sfxEnd(); }
+      if (g.stopBy && TV.stopSeen !== rk) { TV.stopSeen = rk; sayKey('basta', TV.vo, '', '¡Basta!'); sfxEnd(); }
       var showAnn = g.stopBy && now < g.stopTs + 3000; $('tvAnn').hidden = !showAnn; if (showAnn) setTxt('tvAnnW', g.stopN);
       setTxt('tvSay', pre ? 'Preparados: ' + tyName(g.ty) + ' (ronda ' + g.rn + ')' : over ? 'Se acabó el tiempo' : g.stopN ? '¡BASTA de ' + g.stopN + '!' : bi ? 'Escribid 6 palabras y cantad ¡BASTA!' : 'Escribid en vuestro móvil');
       setHtml('tvCats', pre ? '' : bi ? '<div class="tvcat tvtopic">' + esc(g.topic) + '</div>' : g.cats.map(function (c) { return '<div class="tvcat">' + esc(catName(g, c)) + (c === g.dbl ? ' <span class="x2">×2</span>' : '') + '</div>'; }).join(''));
@@ -3495,7 +3485,7 @@ var TOPICS = ["Cosas que hay en una peluquería", "Cosas que hay en un estadio d
       if (all && nin >= 0 && nin <= 10 && !g.pz) { $('tvCd').hidden = false; setTxt('tvCdK', g.rn >= g.tot ? 'Marcador final en' : '¡Preparados para la siguiente prueba!'); setTxt('tvCdT', g.rn >= g.tot ? '' : tyName(tyFor(g, g.rn + 1))); setTxt('tvCdN', String(nin)); }
       if (all && nin > 0 && nin <= 10 && !g.pz && nin !== TV.cdSec) {
         TV.cdSec = nin; sfxBeep(nin === 1);
-        if (g.rn < g.tot && TV.cdSaid !== key) { TV.cdSaid = key; var nty = tyFor(g, g.rn + 1); sayKey(nty === 'bi' ? 'sigbi' : 'sigtf', g.vo, g.vn, '¡Preparados para la siguiente prueba! ' + (nty === 'bi' ? 'Lluvia de ideas' : 'Tutti Frutti') + '.'); }
+        if (g.rn < g.tot && TV.cdSaid !== key) { TV.cdSaid = key; var nty = tyFor(g, g.rn + 1); sayKey(nty === 'bi' ? 'sigbi' : 'sigtf', TV.vo, '', '¡Preparados para la siguiente prueba! ' + (nty === 'bi' ? 'Lluvia de ideas' : 'Tutti Frutti') + '.'); }
       }
       setHtml('tvNightR', rankHtml(rank(TV.res, TV.players, g.gm, all ? null : key), true, 8)); return;
     }
